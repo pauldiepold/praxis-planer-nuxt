@@ -40,19 +40,19 @@ const dringend = computed(() => neuigkeiten.value?.filter(n => n.farbe === 'rot'
 
     <!-- Hero: Empfangsfoto, unten durch die Wellenlinien der Glastür begrenzt -->
     <section>
-      <div class="relative h-75 overflow-hidden lg:h-[clamp(22rem,32.6vw,44rem)]">
+      <div class="relative h-[clamp(18.75rem,32.6vw,44rem)] overflow-hidden">
         <img
           src="/hero-empfang.webp"
           alt="Empfangsbereich unserer Kinder- und Jugendarztpraxis"
           width="2000"
           height="724"
           fetchpriority="high"
-          class="size-full object-cover object-[27%_50%] lg:object-[50%_62%]"
+          class="size-full object-cover object-[42%_50%] lg:object-[50%_62%]"
         >
         <PraxisWellen
           flaeche
           logo
-          class="absolute inset-x-0 -bottom-px h-62 text-white lg:aspect-[1440/440] lg:h-auto"
+          class="absolute -bottom-px right-0 aspect-[1440/440] w-[max(100%,41rem)] text-white"
         />
       </div>
       <UContainer class="grid items-end gap-4 pb-9 pt-3 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:pb-14">

@@ -4,8 +4,8 @@
  * kräftiger werden und in einem breiten Band enden. Gezeichnet in `currentColor`.
  *
  * flaeche: Das Band geht nach unten in eine geschlossene Fläche über (Bildkante im Hero).
- * logo:    Ab `lg` sitzt rechts das Praxis-Logo in den Linien. Mobil entfällt es, dort
- *          wäre es über dem Foto nicht lesbar.
+ * logo:    Rechts sitzt das Praxis-Logo in den Linien. Dafür braucht das Element das
+ *          Seitenverhältnis 1440/440, sonst passen Logo und Linien nicht zueinander.
  */
 const props = defineProps<{
   flaeche?: boolean
@@ -60,19 +60,7 @@ const maskenId = useId()
           d="M1140 98 L1180 46 L1252 77 C1308 86 1308 170 1228 198 L1204 218 H1140 Z"
         />
       </mask>
-      <g :class="{ 'lg:hidden': logo }">
-        <path
-          v-for="linie in linien"
-          :key="linie.d"
-          :d="linie.d"
-          :stroke-width="linie.breite"
-        />
-      </g>
-      <g
-        v-if="logo"
-        class="hidden lg:block"
-        :mask="`url(#${maskenId})`"
-      >
+      <g :mask="logo ? `url(#${maskenId})` : undefined">
         <path
           v-for="linie in linien"
           :key="linie.d"
@@ -89,7 +77,7 @@ const maskenId = useId()
     <UIcon
       v-if="logo"
       name="i-praxis-logo"
-      class="absolute left-[77.8%] top-[40.5%] hidden aspect-square h-auto w-[12.5%] lg:block"
+      class="absolute left-[77.8%] top-[40.5%] aspect-square h-auto w-[12.5%]"
     />
   </div>
 </template>
