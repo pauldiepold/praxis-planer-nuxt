@@ -17,8 +17,19 @@ const { data: neuigkeiten } = await useAsyncData('aktuelles-latest', async () =>
   return alle.filter(n => istSichtbar(n.anzeigenAb, n.anzeigenBis, heute))
 })
 
-// Rote Einträge sind dringend (z. B. Schließzeiten) und stehen zusätzlich ganz oben.
-const dringend = computed(() => neuigkeiten.value?.filter(n => n.farbe === 'rot') ?? [])
+// Alle roten Einträge sind dringend (z. B. Schließzeiten) und stehen zusätzlich ganz oben,
+// mit eigenem Kurztext, sonst mit ihrer Überschrift.
+const dringend = computed(() => (neuigkeiten.value ?? [])
+  .map((eintrag, index) => ({
+    farbe: eintrag.farbe,
+    text: eintrag.kurztext?.trim() || eintrag.title.trim(),
+    anker: ankerId(index),
+  }))
+  .filter(eintrag => eintrag.farbe === 'rot'))
+
+function ankerId(index: number) {
+  return `meldung-${index + 1}`
+}
 </script>
 
 <template>
@@ -28,13 +39,19 @@ const dringend = computed(() => neuigkeiten.value?.filter(n => n.farbe === 'rot'
       v-if="dringend.length"
       class="bg-secondary py-2.5 text-highlighted"
     >
-      <UContainer class="flex flex-wrap gap-x-6 gap-y-1">
-        <a
+      <UContainer class="space-y-1">
+        <p
           v-for="eintrag in dringend"
-          :key="eintrag.id"
-          href="#aktuelles"
-          class="font-medium underline underline-offset-4 hover:decoration-2"
-        >{{ eintrag.title.trim() }}</a>
+          :key="eintrag.anker"
+        >
+          <strong>{{ eintrag.text }}</strong>
+          {{ ' ' }}
+          <a
+            :href="`#${eintrag.anker}`"
+            :aria-label="`Mehr dazu: ${eintrag.text}`"
+            class="whitespace-nowrap underline underline-offset-4 hover:decoration-2"
+          >Mehr dazu</a>
+        </p>
       </UContainer>
     </div>
 
@@ -89,9 +106,10 @@ const dringend = computed(() => neuigkeiten.value?.filter(n => n.farbe === 'rot'
         >
           Aktuelle Informationen
         </h2>
-        <div class="space-y-12">
+        <div class="space-y-10">
           <NeuigkeitCard
-            v-for="item in neuigkeiten"
+            v-for="(item, index) in neuigkeiten"
+            :id="ankerId(index)"
             :key="item.id"
             :item="item"
           />
@@ -141,12 +159,12 @@ const dringend = computed(() => neuigkeiten.value?.filter(n => n.farbe === 'rot'
       </div>
     </section>
 
-    <!-- Praxis App: Kurzfassung, ausführlich unter /termine#app -->
+    <!-- Praxis App: Überblick, ausführlich unter /termine#app -->
     <section
       class="py-12 md:py-14"
       aria-labelledby="app-titel"
     >
-      <UContainer class="grid items-end gap-6 lg:grid-cols-2 lg:gap-16">
+      <UContainer class="grid gap-9 lg:grid-cols-2 lg:gap-16">
         <div>
           <h2
             id="app-titel"
@@ -154,12 +172,32 @@ const dringend = computed(() => neuigkeiten.value?.filter(n => n.farbe === 'rot'
           >
             Schreiben Sie uns über die Praxis App
           </h2>
-          <p class="mt-4 max-w-xl text-lg">
-            Für Fragen, Rezepte und Überweisungen nutzen Sie bitte „Meine pädiatrische Praxis“. Wir antworten je nach
-            Dringlichkeit, spätestens nach 2–3 Werktagen.
+          <p class="mb-7 mt-4 max-w-xl text-lg">
+            Mit „Meine pädiatrische Praxis“ erreichen Sie uns sicher und datenschutzkonform im Chat. Wir antworten je
+            nach Dringlichkeit, spätestens nach 2–3 Werktagen.
           </p>
+          <PraxisAppStores />
+          <NuxtLink
+            to="/termine#app"
+            class="mt-7 inline-block text-lg font-bold underline decoration-2 underline-offset-4"
+          >
+            Mehr zur Praxis App
+          </NuxtLink>
         </div>
-        <PraxisAppStores />
+        <div>
+          <h3 class="mb-3 text-xl font-bold md:text-[1.375rem]">
+            Das können Sie im Chat anfragen
+          </h3>
+          <ul>
+            <li
+              v-for="thema in PRAXIS_APP_THEMEN"
+              :key="thema"
+              class="border-t border-primary py-3 text-base"
+            >
+              {{ thema }}
+            </li>
+          </ul>
+        </div>
       </UContainer>
     </section>
   </div>

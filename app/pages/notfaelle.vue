@@ -191,14 +191,14 @@ const kliniken = [
             </div>
           </dl>
           <p class="mt-4">
-            Telefon, nur während dieser Sprechzeiten:
+            Telefon des Bereitschaftsdienstes, nur während seiner Sprechzeiten:
             <a
               href="tel:+4955170709245"
               class="whitespace-nowrap underline underline-offset-4 hover:decoration-2"
             >0551 70709 245</a>
           </p>
           <p class="mt-2">
-            Außerhalb dieser Sprechzeiten behandeln die Kinderkliniken Notfälle.
+            Außerhalb dieser Zeiten behandeln die Kinderkliniken Notfälle.
           </p>
         </div>
       </UContainer>

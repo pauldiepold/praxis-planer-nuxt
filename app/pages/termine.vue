@@ -16,14 +16,6 @@ useBreadcrumbSchema([
 
 // Reihenfolge der Abschnitte ist gewollt: erst online, dann App, zuletzt Telefon und E-Mail.
 
-const appThemen = [
-  'Fragen an das Praxisteam',
-  'Rezepte, insbesondere bei bekannten Dauermedikationen',
-  'Verordnungen für Ergotherapie, Logopädie und Physiotherapie',
-  'Ein- oder Überweisungen',
-  'Terminanfragen',
-] as const
-
 const emails = [
   { label: 'Dr. Katharina Diepold', email: 'dr.diepold@praxis-hd.de' },
   { label: 'Thomas Holstein-Diepold', email: 'kinderarzt@praxis-hd.de' },
@@ -51,7 +43,7 @@ const emails = [
       aria-labelledby="termine-titel"
     >
       <UContainer>
-        <div class="mb-9 flex flex-wrap items-center justify-between gap-x-10 gap-y-5">
+        <div class="mb-10">
           <h2
             id="termine-titel"
             class="text-[1.625rem] font-bold leading-tight text-secondary md:text-[2rem]"
@@ -62,7 +54,8 @@ const emails = [
             :to="DOCTOLIB_URL"
             target="_blank"
             color="secondary"
-            class="rounded-sm px-6 py-3 text-lg font-bold text-highlighted"
+            trailing-icon="i-lucide-arrow-up-right"
+            class="mt-5 rounded-sm px-7 py-3.5 text-xl font-bold text-highlighted"
           >
             Weiter zu Doctolib
           </UButton>
@@ -158,7 +151,7 @@ const emails = [
           </h3>
           <ul>
             <li
-              v-for="thema in appThemen"
+              v-for="thema in PRAXIS_APP_THEMEN"
               :key="thema"
               class="border-t border-primary py-3 text-base"
             >
@@ -192,10 +185,11 @@ const emails = [
                 href="tel:+4955519099307"
                 class="underline underline-offset-4 hover:decoration-2"
               >05551 90 99 307</a><br>
-              Montag bis Freitag, 8:30 – 12:00 Uhr
+              Telefonzeiten: Montag bis Freitag, 8:30 – 12:00 Uhr
             </p>
             <p class="mt-2">
-              Die Sprechzeit geht über diese Telefonzeiten hinaus.
+              Außerhalb der Telefonzeiten nutzen Sie bitte die Praxis App. Unsere Sprechzeiten gehen über die
+              Telefonzeiten hinaus.
             </p>
             <p class="mt-2">
               Fax 05551 90 99 308

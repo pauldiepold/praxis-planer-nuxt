@@ -6,7 +6,13 @@ const currentYear = new Date().getFullYear()
 
 <template>
   <footer class="overflow-hidden bg-primary text-sm text-white">
-    <PraxisWellen class="-mt-8 h-44 text-secondary lg:mt-0 lg:aspect-[1440/300] lg:h-auto" />
+    <!-- Innen das volle Seitenverhältnis (nötig fürs Logo), außen den leeren Teil darüber abschneiden -->
+    <div class="relative h-40 overflow-hidden lg:aspect-[1440/300] lg:h-auto">
+      <PraxisWellen
+        logo
+        class="absolute bottom-0 right-0 aspect-[1440/440] w-[max(100%,41rem)] text-secondary"
+      />
+    </div>
     <UContainer class="pb-8 pt-8">
       <div class="grid gap-7 md:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1.4fr]">
         <div>
@@ -55,12 +61,14 @@ const currentYear = new Date().getFullYear()
               Telefon <a
                 href="tel:+4955519099307"
                 class="hover:underline"
-              >05551 90 99 307</a>, Mo – Fr: 8:30 – 12:00 Uhr
+              >05551 90 99 307</a><br>
+              Telefonzeiten: Mo – Fr, 8:30 – 12:00 Uhr
             </li>
             <li>Fax 05551 90 99 308</li>
           </ul>
           <p class="mt-3">
-            Wir sind eine Terminpraxis mit täglicher Akutsprechstunde.
+            Außerhalb der Telefonzeiten nutzen Sie bitte die Praxis App. Wir sind eine Terminpraxis mit täglicher
+            Akutsprechstunde.
           </p>
         </div>
       </div>
