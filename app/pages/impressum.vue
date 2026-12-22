@@ -64,12 +64,12 @@ useSeoMeta({
           </h2>
           <div class="grid gap-x-10 gap-y-5 sm:grid-cols-2">
             <p>
-              Landesärztekammer Niedersachsen<br>
+              Ärztekammer Niedersachsen<br>
               Berliner Allee 20, 30175 Hannover<br>
               Telefon: <a
-                href="tel:+495113800"
+                href="tel:+4951138002"
                 class="whitespace-nowrap underline underline-offset-4 hover:decoration-2"
-              >+49 511 380 0</a><br>
+              >+49 511 380-02</a><br>
               Internet: <a
                 href="https://www.aekn.de"
                 target="_blank"
@@ -78,9 +78,12 @@ useSeoMeta({
               >www.aekn.de</a>
             </p>
             <p>
-              Ärztekammer Bezirksstelle Göttingen<br>
+              Bezirksstelle Göttingen<br>
               Elbinger Str. 2, 37083 Göttingen<br>
-              Telefax: +49 551 3070 23 29<br>
+              Telefon: <a
+                href="tel:+4951138026430"
+                class="whitespace-nowrap underline underline-offset-4 hover:decoration-2"
+              >+49 511 3802 6430</a><br>
               E-Mail: <a
                 href="mailto:bz.goettingen@aekn.de"
                 class="underline underline-offset-4 hover:decoration-2"
@@ -90,17 +93,16 @@ useSeoMeta({
         </div>
         <div class="grid gap-x-16 gap-y-3 border-t border-primary py-6 text-base lg:grid-cols-[1fr_2fr]">
           <h2 class="text-balance text-xl font-bold leading-tight md:text-[1.375rem]">
-            Zuständige kassenärztliche Vereinigung
+            Zuständige Kassenärztliche Vereinigung (Aufsichtsbehörde)
           </h2>
           <div class="grid gap-x-10 gap-y-5 sm:grid-cols-2">
             <p>
               Kassenärztliche Vereinigung Niedersachsen<br>
               Berliner Allee 22, 30175 Hannover<br>
               Telefon: <a
-                href="tel:+4951138003"
+                href="tel:+495113804800"
                 class="whitespace-nowrap underline underline-offset-4 hover:decoration-2"
-              >+49 511 380 03</a><br>
-              Telefax: +49 511 380 3491<br>
+              >+49 511 380-4800</a><br>
               E-Mail: <a
                 href="mailto:info@kvn.de"
                 class="underline underline-offset-4 hover:decoration-2"
@@ -119,8 +121,7 @@ useSeoMeta({
               Telefon: <a
                 href="tel:+49551707090"
                 class="whitespace-nowrap underline underline-offset-4 hover:decoration-2"
-              >+49 551 70 70 9 0</a><br>
-              Telefax: +49 551 70 70 9 170<br>
+              >+49 551 70709-0</a><br>
               E-Mail: <a
                 href="mailto:kvn.goettingen@kvn.de"
                 class="underline underline-offset-4 hover:decoration-2"
@@ -140,11 +141,25 @@ useSeoMeta({
           </h2>
           <div class="max-w-[40em]">
             <ul class="space-y-1.5">
-              <li>Berufsordnung der Landesärztekammer Niedersachsen</li>
-              <li>Heilberufegesetz des Landes Niedersachsen</li>
+              <li>
+                <a
+                  href="https://www.aekn.de/recht/rechtliche-themen/rechtliche-grundlagen/satzungen-der-kammer/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="underline underline-offset-4 hover:decoration-2"
+                >Berufsordnung der Ärztekammer Niedersachsen</a>
+              </li>
+              <li>
+                <a
+                  href="https://www.aekn.de/recht/rechtliche-themen/rechtliche-grundlagen/landesrecht/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="underline underline-offset-4 hover:decoration-2"
+                >Kammergesetz für die Heilberufe (HKG) des Landes Niedersachsen</a>
+              </li>
             </ul>
             <p class="mt-3">
-              (Die Regelungen finden sich auf der Homepage der Ärztekammer Niedersachsen unter dem Stichpunkt „Beratung“.)
+              Die Regelungen sind auf der Website der Ärztekammer Niedersachsen unter „Rechtliche Grundlagen“ abrufbar.
             </p>
           </div>
         </div>
@@ -152,7 +167,11 @@ useSeoMeta({
           <h2 class="text-balance text-xl font-bold leading-tight md:text-[1.375rem]">
             Inhaltlich Verantwortlicher
           </h2>
-          <p>Gemäß § 18 Abs. 2 MStV: Th. Holstein-Diepold (Anschrift wie oben)</p>
+          <p>
+            Gemäß § 18 Abs. 2 MStV:<br>
+            Thomas Holstein-Diepold<br>
+            Albert-Schweitzer-Weg 7, 37154 Northeim
+          </p>
         </div>
         <div class="grid gap-x-16 gap-y-3 border-t border-primary pt-6 text-base lg:grid-cols-[1fr_2fr]">
           <h2 class="text-balance text-xl font-bold leading-tight md:text-[1.375rem]">
@@ -165,47 +184,6 @@ useSeoMeta({
               class="underline underline-offset-4 hover:decoration-2"
             >webmaster@praxis-hd.de</a>
           </p>
-        </div>
-      </UContainer>
-    </section>
-
-    <!-- 3. Haftungsausschluss -->
-    <section
-      class="bg-primary-50 py-12 md:py-14"
-      aria-labelledby="haftung-titel"
-    >
-      <UContainer class="grid gap-x-16 gap-y-7 lg:grid-cols-[1fr_2fr]">
-        <h2
-          id="haftung-titel"
-          class="text-[1.625rem] font-bold leading-tight text-highlighted md:text-[2rem]"
-        >
-          Haftungsausschluss
-        </h2>
-        <div class="max-w-[42em] space-y-8 hyphens-auto text-base">
-          <div>
-            <h3 class="mb-2 text-xl font-bold leading-tight md:text-[1.375rem]">
-              Haftung für Inhalte
-            </h3>
-            <p>
-              Die Inhalte unserer Seiten wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen. Als Diensteanbieter sind wir gemäß § 7 Abs. 1 TMG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen. Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt. Eine diesbezügliche Haftung ist jedoch erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden von entsprechenden Rechtsverletzungen werden wir diese Inhalte umgehend entfernen.
-            </p>
-          </div>
-          <div>
-            <h3 class="mb-2 text-xl font-bold leading-tight md:text-[1.375rem]">
-              Haftung für Links
-            </h3>
-            <p>
-              Unser Angebot enthält Links zu externen Webseiten Dritter, auf deren Inhalte wir keinen Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich. Die verlinkten Seiten wurden zum Zeitpunkt der Verlinkung auf mögliche Rechtsverstöße überprüft. Rechtswidrige Inhalte waren zum Zeitpunkt der Verlinkung nicht erkennbar. Eine permanente inhaltliche Kontrolle der verlinkten Seiten ist jedoch ohne konkrete Anhaltspunkte einer Rechtsverletzung nicht zumutbar. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Links umgehend entfernen.
-            </p>
-          </div>
-          <div>
-            <h3 class="mb-2 text-xl font-bold leading-tight md:text-[1.375rem]">
-              Urheberrecht
-            </h3>
-            <p>
-              Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers. Downloads und Kopien dieser Seite sind nur für den privaten, nicht kommerziellen Gebrauch gestattet. Soweit die Inhalte auf dieser Seite nicht vom Betreiber erstellt wurden, werden die Urheberrechte Dritter beachtet. Insbesondere werden Inhalte Dritter als solche gekennzeichnet. Sollten Sie trotzdem auf eine Urheberrechtsverletzung aufmerksam werden, bitten wir um einen entsprechenden Hinweis. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Inhalte umgehend entfernen.
-            </p>
-          </div>
         </div>
       </UContainer>
     </section>
