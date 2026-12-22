@@ -49,7 +49,6 @@ export default defineContentConfig({
       source: 'patienteninfos/*.yml',
       schema: z.object({
         titel: z.string().editor({ label: 'Titel' }),
-        icon: z.string().editor({ label: 'Icon', input: 'icon' }),
         beschreibung: z.string().editor({ label: 'Beschreibung' }),
         links: z.array(z.object({
           name: z.string().editor({ label: 'Name' }),
