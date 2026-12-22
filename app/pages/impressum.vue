@@ -17,7 +17,7 @@ useSeoMeta({
           Impressum
         </h1>
         <p class="max-w-xl text-lg">
-          Angaben gemäß § 5 TMG und verantwortliche Stellen
+          Angaben gemäß § 5 DDG und verantwortliche Stellen
         </p>
       </UContainer>
     </section>
@@ -27,7 +27,7 @@ useSeoMeta({
       <UContainer class="grid gap-9 text-lg md:grid-cols-2 md:gap-10 lg:gap-16">
         <div class="border-t border-secondary pt-4 md:pt-5">
           <h2 class="mb-3 text-[1.625rem] font-bold leading-tight text-secondary md:text-[2rem]">
-            Angaben gemäß § 5 TMG
+            Angaben gemäß § 5 DDG
           </h2>
           <p>
             Berufsausübungsgemeinschaft<br>
@@ -152,7 +152,7 @@ useSeoMeta({
           <h2 class="text-balance text-xl font-bold leading-tight md:text-[1.375rem]">
             Inhaltlich Verantwortlicher
           </h2>
-          <p>Gemäß § 55 Abs. 2 RStV: Th. Holstein-Diepold (Anschrift wie oben)</p>
+          <p>Gemäß § 18 Abs. 2 MStV: Th. Holstein-Diepold (Anschrift wie oben)</p>
         </div>
         <div class="grid gap-x-16 gap-y-3 border-t border-primary pt-6 text-base lg:grid-cols-[1fr_2fr]">
           <h2 class="text-balance text-xl font-bold leading-tight md:text-[1.375rem]">
