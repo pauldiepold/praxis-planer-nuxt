@@ -14,14 +14,6 @@ const appLinks = {
   appStoreUrl: 'https://cux.link/appstore',
 } as const
 
-const appUseCases = [
-  { label: 'Fragen an das Praxisteam' },
-  { label: 'Rezepte (insbesondere bei bekannten Dauermedikationen)' },
-  { label: 'Verordnungen für Heilmittel (Ergotherapie, Logopädie, Physiotherapie)' },
-  { label: 'Ein- oder Überweisungen' },
-  { label: 'Terminanfragen' },
-] as const
-
 // Sichtbarkeitsfenster wird zur Build-Zeit (Prerender) mit dem aktuellen Datum
 // ausgewertet – ein täglicher Rebuild lässt Einträge am Stichtag auf-/abtauchen.
 const { data: neuigkeiten } = await useAsyncData('aktuelles-latest', async () => {
@@ -29,232 +21,174 @@ const { data: neuigkeiten } = await useAsyncData('aktuelles-latest', async () =>
   const heute = heuteIso()
   return alle.filter(n => istSichtbar(n.anzeigenAb, n.anzeigenBis, heute))
 })
+
+// Rote Einträge sind dringend (z. B. Schließzeiten) und stehen zusätzlich ganz oben.
+const dringend = computed(() => neuigkeiten.value?.filter(n => n.farbe === 'rot') ?? [])
 </script>
 
 <template>
   <div>
-    <!-- Hero: Foto mit Overlay, zentrierter Text -->
-    <section class="relative flex items-center min-h-[420px] md:min-h-[520px] overflow-hidden">
-      <!-- Hintergrundbild -->
-      <img
-        src="/hero-empfang.webp"
-        alt="Empfangsbereich unserer Kinder- und Jugendarztpraxis"
-        width="2000"
-        height="724"
-        fetchpriority="high"
-        class="absolute inset-0 size-full object-cover object-[25%_70%]"
-      >
-      <!-- Overlay-Verlauf für Lesbarkeit (warmer Ton) -->
-      <div class="absolute inset-0 bg-stone-950/50 pointer-events-none" />
-      <div class="absolute inset-0 bg-gradient-to-t from-stone-950/70 via-amber-900/10 to-stone-950/35 pointer-events-none" />
-      <UContainer class="text-center relative z-10 py-12 md:py-16">
-        <div class="max-w-xl mx-auto">
-          <h1 class="text-xl md:text-2xl font-semibold text-white leading-tight mb-4">
-            Guten Tag liebe Eltern, Kinder und Jugendliche!
-          </h1>
-          <p class="text-sm md:text-base text-white/90 max-w-2xl mx-auto leading-relaxed mt-1 mb-0">
-            In der Kinder- und Jugendarztpraxis Holstein-Diepold & Dr. Diepold in Northeim sind wir für Sie und Ihre Kinder da – von Vorsorgen und Impfungen über die Akutsprechstunde bis zu Neuropädiatrie, Allergologie und Osteopathie. Wir freuen uns darauf, Sie beim Heranwachsen Ihrer Kinder zu begleiten.
+    <!-- Dringende Hinweise, z. B. Schließzeiten -->
+    <div
+      v-if="dringend.length"
+      class="bg-secondary py-2.5 text-highlighted"
+    >
+      <UContainer class="flex flex-wrap gap-x-6 gap-y-1">
+        <a
+          v-for="eintrag in dringend"
+          :key="eintrag.id"
+          href="#aktuelles"
+          class="font-medium underline underline-offset-4 hover:decoration-2"
+        >{{ eintrag.title.trim() }}</a>
+      </UContainer>
+    </div>
+
+    <!-- Hero: Empfangsfoto, unten durch die Wellenlinien der Glastür begrenzt -->
+    <section>
+      <div class="relative h-75 overflow-hidden lg:h-[clamp(22rem,32.6vw,44rem)]">
+        <img
+          src="/hero-empfang.webp"
+          alt="Empfangsbereich unserer Kinder- und Jugendarztpraxis"
+          width="2000"
+          height="724"
+          fetchpriority="high"
+          class="size-full object-cover object-[27%_50%] lg:object-[50%_62%]"
+        >
+        <PraxisWellen
+          flaeche
+          logo
+          class="absolute inset-x-0 -bottom-px h-62 text-white lg:aspect-[1440/440] lg:h-auto"
+        />
+      </div>
+      <UContainer class="grid items-end gap-4 pb-9 pt-3 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:pb-14">
+        <h1 class="text-balance text-4xl font-extrabold leading-[1.04] tracking-[-0.01em] text-highlighted lg:text-6xl">
+          Guten Tag, liebe Eltern, Kinder und Jugendliche!
+        </h1>
+        <div>
+          <p class="mb-5 max-w-xl text-lg">
+            Wir begleiten Ihre Kinder beim Heranwachsen, von der ersten Vorsorge bis ins Jugendalter.
           </p>
-          <p class="text-base md:text-lg font-medium text-white/95 mt-5 mb-5 leading-tight">
-            Th. Holstein-Diepold, Dr. K. Diepold und das Praxisteam
+          <UButton
+            to="/termine"
+            class="rounded-sm px-8 py-4 text-2xl font-bold"
+          >
+            Termine & Kontakt
+          </UButton>
+        </div>
+      </UContainer>
+    </section>
+
+    <PraxisAnliegen />
+
+    <!-- Aktuelle Informationen -->
+    <section
+      v-if="neuigkeiten?.length"
+      id="aktuelles"
+      class="py-12 md:py-18"
+      aria-labelledby="aktuelles-titel"
+    >
+      <UContainer class="grid gap-6 lg:grid-cols-[1fr_2fr] lg:gap-16">
+        <h2
+          id="aktuelles-titel"
+          class="text-balance text-3xl font-extrabold leading-tight text-highlighted md:text-[2.625rem]"
+        >
+          Aktuelle Informationen
+        </h2>
+        <div class="space-y-12">
+          <NeuigkeitCard
+            v-for="item in neuigkeiten"
+            :key="item.id"
+            :item="item"
+          />
+        </div>
+      </UContainer>
+    </section>
+
+    <!-- Ärztin und Arzt. Platzhalter: Einzelporträts, bis es ein gemeinsames Foto gibt -->
+    <section
+      class="grid bg-secondary lg:grid-cols-[1.2fr_1fr]"
+      aria-labelledby="aerzte-titel"
+    >
+      <div class="grid grid-cols-2">
+        <img
+          src="/team/doctors/diepold.webp"
+          alt="Dr. Katharina Diepold"
+          width="334"
+          height="500"
+          loading="lazy"
+          class="aspect-[1/1.1] size-full object-cover"
+        >
+        <img
+          src="/team/doctors/holstein.webp"
+          alt="Thomas Holstein-Diepold"
+          width="334"
+          height="500"
+          loading="lazy"
+          class="aspect-[1/1.1] size-full object-cover"
+        >
+      </div>
+      <div class="self-center px-4 py-9 sm:px-6 lg:px-14">
+        <h2
+          id="aerzte-titel"
+          class="text-balance text-3xl font-extrabold leading-tight text-highlighted md:text-[2.625rem]"
+        >
+          Dr. Katharina Diepold und Thomas Holstein-Diepold
+        </h2>
+        <p class="my-4 max-w-lg text-lg">
+          Lernen Sie Frau Dr. Diepold, Herrn Holstein-Diepold und unser Praxisteam kennen.
+        </p>
+        <NuxtLink
+          to="/ueber-uns"
+          class="text-lg font-bold underline decoration-2 underline-offset-4"
+        >
+          Über uns
+        </NuxtLink>
+      </div>
+    </section>
+
+    <!-- Praxis App: Kurzfassung, ausführlich unter /termine#app -->
+    <section
+      class="py-12 md:py-18"
+      aria-labelledby="app-titel"
+    >
+      <UContainer class="grid items-end gap-6 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <h2
+            id="app-titel"
+            class="text-balance text-3xl font-extrabold leading-tight text-highlighted md:text-[2.625rem]"
+          >
+            Schreiben Sie uns über die Praxis App
+          </h2>
+          <p class="mt-4 max-w-xl text-lg">
+            Für Fragen, Rezepte und Überweisungen nutzen Sie bitte „Meine pädiatrische Praxis“. Wir antworten je nach
+            Dringlichkeit, spätestens nach 2–3 Werktagen.
           </p>
-          <div class="mt-5 flex justify-center">
+        </div>
+        <div>
+          <p class="mb-3 font-bold">
+            App herunterladen
+          </p>
+          <div class="flex flex-wrap gap-3">
             <UButton
-              to="/termine"
-              size="lg"
-              color="neutral"
+              :to="appLinks.appStoreUrl"
+              target="_blank"
               variant="outline"
-              class="font-semibold"
+              icon="i-simple-icons-appstore"
+              class="rounded-sm font-bold"
             >
-              <UIcon
-                name="i-lucide-calendar"
-                class="size-4"
-              />
-              Termine & Kontakt
+              App Store
+            </UButton>
+            <UButton
+              :to="appLinks.playStoreUrl"
+              target="_blank"
+              variant="outline"
+              icon="i-simple-icons-googleplay"
+              class="rounded-sm font-bold"
+            >
+              Google Play
             </UButton>
           </div>
         </div>
-      </UContainer>
-    </section>
-
-    <!-- Aktuelle Informationen -->
-    <section class="py-16">
-      <UContainer>
-        <div class="max-w-4xl mx-auto">
-          <div class="flex items-center gap-3 mb-6">
-            <div class="h-1 w-12 rounded-full bg-gray-800" />
-            <h2 class="text-2xl md:text-3xl font-bold text-highlighted">
-              Aktuelle Informationen
-            </h2>
-          </div>
-
-          <div class="space-y-6">
-            <NeuigkeitCard
-              v-for="item in neuigkeiten"
-              :key="item.id"
-              :item="item"
-            />
-          </div>
-        </div>
-      </UContainer>
-    </section>
-
-    <!-- Quick Links -->
-    <section class="py-16 bg-primary-50">
-      <UContainer>
-        <div class="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-6 gap-6">
-          <NuxtLink
-            to="/ueber-uns"
-            class="group block md:col-span-2 md:col-start-2 lg:col-start-auto"
-          >
-            <BaseCard class="h-full transition-all hover:shadow-lg hover:-translate-y-1 border-transparent hover:border-primary">
-              <div class="flex flex-row items-start gap-3 md:flex-col md:gap-2 mb-2">
-                <div class="flex shrink-0 -space-x-3">
-                  <img
-                    src="/team/doctors/diepold-small.webp"
-                    alt="Dr. Katharina Diepold"
-                    class="size-10 rounded-full object-cover ring-2 ring-default"
-                  >
-                  <img
-                    src="/team/doctors/holstein-small.webp"
-                    alt="Thomas Holstein-Diepold"
-                    class="size-10 rounded-full object-cover ring-2 ring-default"
-                  >
-                </div>
-                <h3 class="font-semibold text-lg text-highlighted group-hover:text-primary transition-colors min-w-0 md:mb-0">
-                  Über uns
-                </h3>
-              </div>
-              <p class="text-sm text-muted mb-3">
-                Lernen Sie Frau Dr. Diepold, Herrn Holstein-Diepold und unser Praxisteam kennen.
-              </p>
-              <span class="text-primary font-medium text-sm flex items-center gap-1">
-                Mehr erfahren
-                <UIcon
-                  name="i-lucide-chevron-right"
-                  class="size-4 shrink-0"
-                />
-              </span>
-            </BaseCard>
-          </NuxtLink>
-
-          <NuxtLink
-            to="/termine"
-            class="group block md:col-span-2"
-          >
-            <BaseCard class="h-full transition-all hover:shadow-lg hover:-translate-y-1 border-transparent hover:border-primary">
-              <BaseHeadingWithIcon
-                icon="i-lucide-calendar"
-                layout="responsive"
-              >
-                <h3 class="font-semibold text-lg text-highlighted mb-2 group-hover:text-primary transition-colors md:mb-2">
-                  Termine & Kontakt
-                </h3>
-              </BaseHeadingWithIcon>
-              <p class="text-sm text-muted mb-3">
-                Terminbuchung, Erreichbarkeit, Sprechzeiten und Anfahrt.
-              </p>
-              <span class="text-primary font-medium text-sm flex items-center gap-1">
-                Mehr erfahren
-                <UIcon
-                  name="i-lucide-chevron-right"
-                  class="size-4 shrink-0"
-                />
-              </span>
-            </BaseCard>
-          </NuxtLink>
-
-          <NuxtLink
-            to="/leistungen"
-            class="group block md:col-span-2"
-          >
-            <BaseCard class="h-full transition-all hover:shadow-lg hover:-translate-y-1 border-transparent hover:border-primary">
-              <BaseHeadingWithIcon
-                icon="i-lucide-stethoscope"
-                layout="responsive"
-              >
-                <h3 class="font-semibold text-lg text-highlighted mb-2 group-hover:text-primary transition-colors md:mb-2">
-                  Leistungen
-                </h3>
-              </BaseHeadingWithIcon>
-              <p class="text-sm text-muted mb-3">
-                Von Vorsorgen über Allergietests bis zur Neuropädiatrie – unser umfassendes Angebot.
-              </p>
-              <span class="text-primary font-medium text-sm flex items-center gap-1">
-                Mehr erfahren
-                <UIcon
-                  name="i-lucide-chevron-right"
-                  class="size-4 shrink-0"
-                />
-              </span>
-            </BaseCard>
-          </NuxtLink>
-
-          <NuxtLink
-            to="/patienteninfos"
-            class="group block md:col-span-2 lg:col-start-2"
-          >
-            <BaseCard class="h-full transition-all hover:shadow-lg hover:-translate-y-1 border-transparent hover:border-primary">
-              <BaseHeadingWithIcon
-                icon="i-lucide-info"
-                layout="responsive"
-              >
-                <h3 class="font-semibold text-lg text-highlighted mb-2 group-hover:text-primary transition-colors md:mb-2">
-                  Patienteninfos
-                </h3>
-              </BaseHeadingWithIcon>
-              <p class="text-sm text-muted mb-3">
-                Verlässliche Anlaufstellen zu Gesundheit, Medien und chronischen Erkrankungen.
-              </p>
-              <span class="text-primary font-medium text-sm flex items-center gap-1">
-                Mehr erfahren
-                <UIcon
-                  name="i-lucide-chevron-right"
-                  class="size-4 shrink-0"
-                />
-              </span>
-            </BaseCard>
-          </NuxtLink>
-
-          <NuxtLink
-            to="/notfaelle"
-            class="group block md:col-span-2"
-          >
-            <BaseCard class="h-full transition-all hover:shadow-lg hover:-translate-y-1 border-transparent hover:border-primary">
-              <BaseHeadingWithIcon
-                icon="i-lucide-hospital"
-                layout="responsive"
-              >
-                <h3 class="font-semibold text-lg text-highlighted mb-2 group-hover:text-primary transition-colors md:mb-2">
-                  Notfälle
-                </h3>
-              </BaseHeadingWithIcon>
-              <p class="text-sm text-muted mb-3">
-                Außerhalb der Sprechzeiten: Bereitschaftsdienst und Kinderkliniken.
-              </p>
-              <span class="text-primary font-medium text-sm flex items-center gap-1">
-                Mehr erfahren
-                <UIcon
-                  name="i-lucide-chevron-right"
-                  class="size-4 shrink-0"
-                />
-              </span>
-            </BaseCard>
-          </NuxtLink>
-        </div>
-      </UContainer>
-    </section>
-
-    <!-- Praxis App (gleiche Karte wie auf Termine & Kontakt) -->
-    <section class="py-16 bg-primary-50">
-      <UContainer>
-        <h2 class="sr-only">
-          Praxis App
-        </h2>
-        <PraxisAppCommunication
-          :app-links="appLinks"
-          :use-cases="appUseCases"
-        />
       </UContainer>
     </section>
   </div>

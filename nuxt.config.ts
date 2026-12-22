@@ -37,7 +37,14 @@ export default defineNuxtConfig({
     },
   },
 
-  css: ['~/assets/css/main.css'],
+  css: [
+    // Hausschrift der öffentlichen Website, selbst gehostet (kein Abruf bei Google).
+    '@fontsource/alegreya-sans/latin-400.css',
+    '@fontsource/alegreya-sans/latin-500.css',
+    '@fontsource/alegreya-sans/latin-700.css',
+    '@fontsource/alegreya-sans/latin-800.css',
+    '~/assets/css/main.css',
+  ],
 
   site: {
     url: 'https://praxis-hd.de',
@@ -164,6 +171,11 @@ export default defineNuxtConfig({
     config: {
       stylistic: true,
     },
+  },
+
+  // Alegreya Sans kommt aus @fontsource (siehe `css`), nicht über @nuxt/fonts.
+  fonts: {
+    families: [{ name: 'Alegreya Sans', provider: 'none' }],
   },
 
   icon: {
