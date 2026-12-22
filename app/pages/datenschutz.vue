@@ -49,7 +49,7 @@ useSeoMeta({
               >/impressum</NuxtLink>
             </p>
             <p>
-              Kontakt Datenschutz-Beauftragter: <a
+              Kontakt Datenschutz: <a
                 href="mailto:datenschutz@praxis-hd.de"
                 class="whitespace-nowrap underline underline-offset-4 hover:decoration-2"
               >datenschutz@praxis-hd.de</a>
