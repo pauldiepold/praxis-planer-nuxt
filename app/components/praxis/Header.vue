@@ -44,9 +44,9 @@ const items = computed<NavigationMenuItem[]>(() => [
         <UIcon
           name="i-praxis-logo"
           alt="Logo"
-          class="size-12 text-black"
+          class="size-12 text-highlighted"
         />
-        <div class="text-sm font-semibold leading-tight text-foreground">
+        <div class="text-base font-bold leading-tight text-highlighted">
           <p>Praxis für Kinder- und</p>
           <p>Jugendmedizin</p>
         </div>
@@ -57,7 +57,10 @@ const items = computed<NavigationMenuItem[]>(() => [
       <div class="hidden lg:flex items-center">
         <UNavigationMenu
           :items="items"
-          :ui="{ list: 'gap-1', item: '!rounded-xl', link: 'px-3 !rounded-xl' }"
+          variant="link"
+          highlight
+          highlight-color="secondary"
+          :ui="{ list: 'gap-1', link: 'px-3 text-base text-default', linkLabel: 'overflow-visible' }"
         />
       </div>
     </template>
