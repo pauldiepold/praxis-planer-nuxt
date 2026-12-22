@@ -44,6 +44,46 @@
   --ui-color-sky-blue: var(--praxis-sky-blue);
 }
 
+/*
+ * Öffentliche Website: Farben und Schrift der Praxis (Dunkelblau und Gelb wie auf den
+ * Shirts). Die Klasse setzt app/layouts/default.vue am <html>, damit auch teleportierte
+ * Elemente (mobiles Menü) sie erben. Der Pflege-Planer behält die Werte aus :root.
+ */
+html.praxis-website {
+  --praxis-blau: #16213d;
+  --praxis-gelb: #f7c52d;
+
+  --font-sans: 'Alegreya Sans', system-ui, sans-serif;
+  font-variant-numeric: lining-nums;
+
+  /* Alegreya Sans läuft klein: etwas größer als der Tailwind-Standard. */
+  --text-xs: 0.875rem;
+  --text-sm: 1rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.3125rem;
+
+  --ui-color-primary-50: #f1f3f8;
+  --ui-color-primary-100: #dfe4ef;
+  --ui-color-primary-200: #c0c9de;
+  --ui-color-primary-300: #94a3c4;
+  --ui-color-primary-400: #6277a5;
+  --ui-color-primary-500: #3d5285;
+  --ui-color-primary-600: #2a3b66;
+  --ui-color-primary-700: #1f2d50;
+  --ui-color-primary-800: #16213d;
+  --ui-color-primary-900: #10182d;
+  --ui-color-primary-950: #0a0f1d;
+
+  --ui-primary: var(--praxis-blau);
+  --ui-secondary: var(--praxis-gelb);
+  --praxis-accent: var(--praxis-gelb);
+
+  --ui-text: var(--praxis-blau);
+  --ui-text-highlighted: var(--praxis-blau);
+  --ui-text-muted: #434d68;
+}
+
 button,
 [role='button'] {
   cursor: pointer;
