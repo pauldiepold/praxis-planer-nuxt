@@ -25,6 +25,8 @@ const jsonLd = {
 }
 
 useHead({
+  // Aktiviert Farben und Schrift der öffentlichen Website (siehe main.css).
+  htmlAttrs: { class: 'praxis-website' },
   script: [
     {
       type: 'application/ld+json',

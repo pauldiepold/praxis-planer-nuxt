@@ -12,183 +12,247 @@ useBreadcrumbSchema([
   { name: 'Über uns', item: '/ueber-uns' },
 ])
 
-type Doctor = {
-  id: string
-  image?: string
-  name: string
-  title: string
-  shortBio: string
-  fullBio: readonly string[]
-  qualifications: readonly string[]
-  interests: readonly { icon: string, text: string }[]
-  personal: string
-}
-
-const doctors: Doctor[] = [
+// `dunkel`: Abschnitt auf Dunkelblau statt auf Gelb
+const aerzte = [
   {
     id: 'diepold',
-    image: '/team/doctors/diepold.webp',
+    dunkel: true,
+    bild: '/team/doctors/diepold.webp',
     name: 'Dr. Katharina Diepold',
-    title: 'Kinder- und Jugendärztin',
-    shortBio: 'Fachärztin mit Schwerpunkt Neuropädiatrie. Oberärztin am Klinikum Kassel bis 2021, seit Dezember 2020 in unserer Berufsausübungsgemeinschaft.',
-    fullBio: [
-      'Geboren 1968 in Göttingen',
-      '1986-1992 Studium der Biochemie in den USA',
-      '1992-1998 Studium der Medizin in Berlin',
-      'Famulaturen u.a. in New York und Mwanza (Tanzania)',
-      'Praktisches Jahr in Chicago, New York und Berlin',
-      'Wissenschaftliche Mitarbeiterin im Forschungslabor der Kinderklinik Halle/Saale 1999 bis 2000',
-      'Facharztausbildung und Fachärztin an der UMG Göttingen 2000 bis 2006',
-      'Oberärztin Neuropädiatrie Klinikum Kassel 2006 bis 2021',
-      'Ab Dezember 2020 Berufsausübungsgemeinschaft mit meinem Mann Th. Holstein-Diepold',
+    beruf: 'Kinder- und Jugendärztin mit Schwerpunkt Neuropädiatrie',
+    zusatzbezeichnungen: ['Neuropädiatrie', 'Palliativmedizin'],
+    engagement: [
+      'Ärztliche Betreuung des Kinderhospizes „Sternenlichter“ in Göttingen',
+      'Mitglied der IPPNW seit 1992',
+      'Geigerin und im Vorstand im Orchester der deutschen Kinderärzte',
     ],
-    qualifications: ['Neuropädiatrie', 'Palliativmedizin'],
-    interests: [
-      { icon: 'i-lucide-stethoscope', text: 'ärztliche Betreuung des Kinderhospizes "Sternenlichter" in Göttingen' },
-      { icon: 'i-lucide-heart', text: 'Mitglied IPPNW seit 1992' },
-      { icon: 'i-lucide-music', text: 'Geigerin und im Vorstand im Orchester der deutschen Kinderärzte' },
+    werdegang: [
+      { zeit: '1968', text: 'Geboren in Göttingen' },
+      { zeit: '1986–1992', text: 'Studium der Biochemie in den USA' },
+      { zeit: '1992–1998', text: 'Studium der Medizin in Berlin. Famulaturen u. a. in New York und Mwanza (Tansania), Praktisches Jahr in Chicago, New York und Berlin' },
+      { zeit: '1999–2000', text: 'Wissenschaftliche Mitarbeiterin im Forschungslabor der Kinderklinik Halle/Saale' },
+      { zeit: '2000–2006', text: 'Facharztausbildung und Fachärztin an der Universitätsmedizin Göttingen' },
+      { zeit: '2006–2021', text: 'Oberärztin in der Neuropädiatrie am Klinikum Kassel' },
+      { zeit: 'seit 2020', text: 'Berufsausübungsgemeinschaft mit meinem Mann Thomas Holstein-Diepold (ab Dezember)' },
     ],
-    personal: 'Seit 2002 mit Th. Holstein-Diepold verheiratet, wir haben 2 erwachsene Kinder und leben in Göttingen.',
   },
   {
     id: 'holstein',
-    image: '/team/doctors/holstein.webp',
+    dunkel: false,
+    bild: '/team/doctors/holstein.webp',
     name: 'Thomas Holstein-Diepold',
-    title: 'Kinder- und Jugendarzt',
-    shortBio: 'Seit 2007 in eigener Praxis in Northeim. 2025 Zertifikat der DGMSM für Manuelle und Osteopathische Säuglings- und Kinderbehandlung.',
-    fullBio: [
-      'Geboren 1968 in Berlin-Hohenschönhausen, aufgewachsen in der DDR',
-      '1984 bis 1989 Tätigkeit in diakonischen Einrichtungen',
-      '1985 bis 1987 Hochschulreife an der Volkshochschule Berlin-Pankow',
-      'Medizinstudium in Köln und Berlin (1990 bis 1997)',
-      'Famulaturen u.a. in Zagreb und Mwanza (Tansania)',
-      'Praktisches Jahr in Chicago und New York City (1996 bis 1997)',
-      'Facharztausbildung an den Universitätskliniken Halle/Saale und Göttingen 1998 bis 2006',
-      'Forschungsaufenthalt in Ghana (2001)',
-      'Seit 2007 in eigener Praxis in Northeim',
-      '2025 Zertifikat der DGMSM zur Manuellen und Osteopathischen Säuglings- und Kinderbehandlung',
+    beruf: 'Kinder- und Jugendarzt',
+    zusatzbezeichnungen: ['Manuelle und Osteopathische Säuglings- und Kinderbehandlung'],
+    engagement: ['Mitglied der IPPNW seit 1992'],
+    werdegang: [
+      { zeit: '1968', text: 'Geboren in Berlin-Hohenschönhausen, aufgewachsen in der DDR' },
+      { zeit: '1984–1989', text: 'Tätigkeit in diakonischen Einrichtungen' },
+      { zeit: '1985–1987', text: 'Hochschulreife an der Volkshochschule Berlin-Pankow' },
+      { zeit: '1990–1997', text: 'Studium der Medizin in Köln und Berlin. Famulaturen u. a. in Zagreb und Mwanza (Tansania), Praktisches Jahr in Chicago und New York' },
+      { zeit: '1998–2006', text: 'Facharztausbildung an den Universitätskliniken Halle/Saale und Göttingen' },
+      { zeit: '2001', text: 'Forschungsaufenthalt in Ghana' },
+      { zeit: 'seit 2007', text: 'Eigene Praxis in Northeim' },
+      { zeit: '2025', text: 'Zertifikat der DGMSM zur Manuellen und Osteopathischen Säuglings- und Kinderbehandlung' },
     ],
-    qualifications: ['Manuelle und Osteopathische Säuglings- und Kinderbehandlung'],
-    interests: [
-      { icon: 'i-lucide-heart', text: 'Mitglied IPPNW seit 1992' },
-    ],
-    personal: 'Seit 2002 mit Dr. K. Diepold verheiratet, wir haben zwei Kinder und leben in Göttingen.',
   },
-]
+] as const
 
-type TeamMember = { name: string, role: string, image?: string, objectFit?: 'cover' | 'contain' }
-// Optional pro Person: image: '/team/staff/slug.jpg' – Bild in public/team/staff/ ablegen
-/** Gemeinsamer privater Abschnitt (einmal unter beiden Ärzten, zentriert) */
-const doctorsSharedPersonal = 'Wir sind seit 2002 verheiratet, haben zwei erwachsene Kinder und leben in Göttingen.'
+type Teammitglied = {
+  name: string
+  rolle: string
+  /** Hochformat 2:3 in public/team/staff/. Ohne Bild erscheint das Praxis-Logo. */
+  bild?: string
+  /** Bildausschnitt, falls die Person nicht in der Mitte steht */
+  ausschnitt?: string
+}
 
-const teamMembers: TeamMember[] = [
-  { name: 'Regine Feil', role: 'MFA', image: '/team/staff/01-feil.webp' },
-  { name: 'Kerstin Voigt', role: 'MFA', image: '/team/staff/02-voigt.webp' },
-  { name: 'Elena Lorenz', role: 'MFA', image: '/team/staff/03-lorenz.webp' },
-  { name: 'Zeynep Boga', role: 'MFA', image: '/team/staff/04-boga.webp' },
-  { name: 'Marina Gottfried', role: 'MFA', image: '/team/staff/05-gottfried.webp' },
-  { name: 'Pauline Mönkemeyer', role: 'MFA', image: '/team/staff/06-moenkemeyer-2.webp' },
-  { name: 'Malak El Batal', role: 'Auszubildende', image: '/team/staff/07-batal.webp' },
-  { name: 'Tanja Preußner', role: 'Mitarbeiterin' },
-  { name: 'Peter Reese', role: 'Freier Mitarbeiter', image: '/team/staff/09-reese.jpg' },
+const team: Teammitglied[] = [
+  { name: 'Regine Feil', rolle: 'MFA', bild: '/team/staff/01-feil.webp' },
+  { name: 'Kerstin Voigt', rolle: 'MFA', bild: '/team/staff/02-voigt.webp' },
+  { name: 'Elena Lorenz', rolle: 'MFA', bild: '/team/staff/03-lorenz.webp' },
+  { name: 'Zeynep Boga', rolle: 'MFA', bild: '/team/staff/04-boga.webp' },
+  { name: 'Marina Gottfried', rolle: 'MFA', bild: '/team/staff/05-gottfried.webp' },
+  { name: 'Pauline Mönkemeyer', rolle: 'MFA', bild: '/team/staff/06-moenkemeyer-2.webp' },
+  { name: 'Malak El Batal', rolle: 'Auszubildende', bild: '/team/staff/07-batal.webp' },
+  { name: 'Tanja Preußner', rolle: 'Mitarbeiterin' },
+  { name: 'Peter Reese', rolle: 'Freier Mitarbeiter', bild: '/team/staff/09-reese.jpg', ausschnitt: '85% 50%' },
 ]
 </script>
 
 <template>
   <div>
-    <!-- Hero Header (wie Kontakt) -->
-    <section class="bg-primary-50 py-12">
-      <UContainer>
-        <h1 class="mb-2 text-3xl font-bold text-highlighted md:text-4xl">
+    <section class="py-8 md:py-11">
+      <UContainer class="grid items-end gap-5 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+        <h1 class="text-3xl font-bold leading-[1.1] text-highlighted lg:text-[2.75rem]">
           Über uns
         </h1>
-        <p class="text-muted">
-          Lernen Sie unser Ärzteteam und die Mitarbeiterinnen unserer Praxis kennen.
-          Wir freuen uns darauf, Sie und Ihre Familie zu betreuen.
+        <p class="max-w-xl text-lg">
+          Lernen Sie unser Ärzteteam und die Mitarbeiterinnen unserer Praxis kennen. Wir freuen uns darauf, Sie und
+          Ihre Familie zu betreuen.
         </p>
       </UContainer>
     </section>
 
-    <section class="py-10">
-      <UContainer>
-        <div class="mb-10 flex items-center gap-3">
-          <div class="h-1 w-12 rounded-full bg-primary" />
-          <h2 class="text-2xl font-bold text-highlighted md:text-3xl">
-            Ärztin und Arzt
-          </h2>
-        </div>
-
-        <!-- Trennung zwischen den Ärzten: Desktop vertikaler Strich (dezent), Mobile horizontaler Strich -->
-        <div class="grid gap-0 lg:grid-cols-2">
-          <div
-            v-for="(doctor, index) in doctors"
-            :key="doctor.id"
-            :class="index === 0
-              ? 'border-b-2 border-primary/20 pb-8 lg:border-b-0 lg:border-r-2 lg:border-primary/20 lg:pr-8'
-              : 'pt-8 lg:pt-0 lg:pl-8'"
+    <!-- 1. Ärztin und Arzt, je ein eigener Abschnitt -->
+    <section
+      v-for="person in aerzte"
+      :id="person.id"
+      :key="person.id"
+      class="py-12 md:py-14"
+      :class="person.dunkel ? 'bg-primary text-white' : 'bg-secondary'"
+      :aria-labelledby="`${person.id}-titel`"
+    >
+      <UContainer class="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
+        <div class="grid grid-cols-[8rem_1fr] items-start gap-5 sm:grid-cols-[13rem_1fr] sm:gap-8 lg:block">
+          <img
+            :src="person.bild"
+            :alt="person.name"
+            width="334"
+            height="500"
+            class="aspect-[1/1.2] w-full max-w-[21rem] object-cover"
           >
-            <PraxisDoctorCard
-              :name="doctor.name"
-              :title="doctor.title"
-              :short-bio="doctor.shortBio"
-              :qualifications="doctor.qualifications"
-              :full-bio="doctor.fullBio"
-              :interests="doctor.interests"
-              :personal="''"
-              :image="doctor.image"
-            />
+          <div class="lg:mt-6">
+            <h2
+              :id="`${person.id}-titel`"
+              class="text-[1.625rem] font-bold leading-tight md:text-[2rem]"
+              :class="person.dunkel ? 'text-secondary' : 'text-highlighted'"
+            >
+              {{ person.name }}
+            </h2>
+            <p class="mt-2 text-lg leading-snug">
+              {{ person.beruf }}
+            </p>
           </div>
         </div>
-        <p class="mt-8 max-w-xl mx-auto text-center text-sm italic text-muted">
-          {{ doctorsSharedPersonal }}
+
+        <div>
+          <div class="grid gap-8 sm:grid-cols-2 sm:gap-12">
+            <div
+              v-for="liste in [
+                { titel: 'Zusatzbezeichnungen', punkte: person.zusatzbezeichnungen },
+                { titel: 'Engagement', punkte: person.engagement },
+              ]"
+              :key="liste.titel"
+            >
+              <h3 class="mb-2 text-xl font-bold leading-tight md:text-[1.375rem]">
+                {{ liste.titel }}
+              </h3>
+              <ul class="space-y-1.5 text-base">
+                <li
+                  v-for="punkt in liste.punkte"
+                  :key="punkt"
+                >
+                  {{ punkt }}
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <h3 class="mb-4 mt-10 text-xl font-bold leading-tight md:text-[1.375rem]">
+            Werdegang
+          </h3>
+          <dl class="text-base">
+            <div
+              v-for="station in person.werdegang"
+              :key="station.zeit"
+              class="grid grid-cols-[5.5rem_1fr] gap-x-4 border-t py-3 sm:grid-cols-[8rem_1fr]"
+              :class="person.dunkel ? 'border-secondary' : 'border-primary'"
+            >
+              <dt class="font-bold">
+                {{ station.zeit }}
+              </dt>
+              <dd class="max-w-[40em]">
+                {{ station.text }}
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </UContainer>
+    </section>
+
+    <!-- 2. Team -->
+    <section
+      id="team"
+      class="py-12 md:py-14"
+      aria-labelledby="team-titel"
+    >
+      <UContainer>
+        <p class="mb-12 max-w-[40em] text-lg md:mb-14">
+          Wir, Dr. Katharina Diepold und Thomas Holstein-Diepold, sind seit 2002 verheiratet, haben zwei erwachsene
+          Kinder und leben in Göttingen.
         </p>
-      </UContainer>
-    </section>
-
-    <section class="bg-elevated/50 py-10">
-      <UContainer>
-        <div class="mb-10 flex items-center gap-3">
-          <div class="h-1 w-12 rounded-full bg-[var(--praxis-accent)]" />
-          <h2 class="text-2xl font-bold text-highlighted md:text-3xl">
-            Unser Team
-          </h2>
-        </div>
-
-        <div class="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-          <PraxisTeamMemberCard
-            v-for="member in teamMembers"
-            :key="member.name"
-            :name="member.name"
-            :role="member.role"
-            :image="member.image"
-            :object-fit="member.objectFit"
-          />
-        </div>
-      </UContainer>
-    </section>
-
-    <section class="py-10">
-      <UContainer>
-        <div class="mb-10 flex items-center gap-3">
-          <div class="h-1 w-12 rounded-full bg-primary" />
-          <h2 class="text-2xl font-bold text-highlighted md:text-3xl">
-            Praxisansichten
-          </h2>
-        </div>
-
-        <BaseCard
-          class="bg-muted"
-          content-class="p-12 text-center"
+        <h2
+          id="team-titel"
+          class="mb-7 text-[1.625rem] font-bold leading-tight text-highlighted md:text-[2rem]"
         >
-          <UIcon
-            name="i-lucide-images"
-            class="mx-auto mb-4 size-16 text-muted-foreground"
-          />
-          <p class="text-muted">
-            Hier folgen Photos der Praxisräumlichkeiten.
-          </p>
-        </BaseCard>
+          Unser Team
+        </h2>
+        <ul class="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-5">
+          <li
+            v-for="mitglied in team"
+            :key="mitglied.name"
+          >
+            <img
+              v-if="mitglied.bild"
+              :src="mitglied.bild"
+              :alt="mitglied.name"
+              width="234"
+              height="350"
+              loading="lazy"
+              class="aspect-[1/1.2] w-full object-cover"
+              :style="{ objectPosition: mitglied.ausschnitt ?? '50% 20%' }"
+            >
+            <div
+              v-else
+              class="flex aspect-[1/1.2] w-full items-center justify-center bg-primary text-secondary"
+              aria-hidden="true"
+            >
+              <UIcon
+                name="i-praxis-logo"
+                class="size-1/2"
+              />
+            </div>
+            <h3 class="mt-3 text-lg font-bold leading-tight">
+              {{ mitglied.name }}
+            </h3>
+            <p class="text-base">
+              {{ mitglied.rolle }}
+            </p>
+          </li>
+        </ul>
       </UContainer>
+    </section>
+
+    <!-- 3. Praxisräume. Bisher nur das Empfangsfoto, weitere Fotos folgen -->
+    <section
+      id="praxis"
+      class="grid bg-secondary lg:grid-cols-[1.2fr_1fr]"
+      aria-labelledby="praxis-titel"
+    >
+      <img
+        src="/hero-empfang-higher.webp"
+        alt="Empfangsbereich unserer Kinder- und Jugendarztpraxis"
+        loading="lazy"
+        class="aspect-[3/2] size-full object-cover"
+      >
+      <div class="self-center px-4 py-9 sm:px-6 lg:px-14">
+        <h2
+          id="praxis-titel"
+          class="text-[1.625rem] font-bold leading-tight text-highlighted md:text-[2rem]"
+        >
+          Unsere Praxis
+        </h2>
+        <p class="mb-5 mt-4 max-w-lg text-lg">
+          Sie finden uns im Albert-Schweitzer-Weg 7 in Northeim. Der Zugang und alle Behandlungszimmer sind
+          barrierefrei.
+        </p>
+        <UButton
+          to="/termine"
+          class="rounded-sm px-6 py-3 text-lg font-bold"
+        >
+          Termine & Kontakt
+        </UButton>
+      </div>
     </section>
   </div>
 </template>
