@@ -19,7 +19,7 @@ useHead({
   >
     <NuxtRouteAnnouncer />
     <NuxtLoadingIndicator
-      color="#ffb700"
+      color="var(--praxis-gelb, #ffb700)"
       :height="2"
     />
     <NuxtLayout>

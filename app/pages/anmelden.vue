@@ -29,16 +29,6 @@ const { loggedIn, user, ready, clear } = useUserSession()
 // `app:mounted` läuft.
 const planerBereit = computed(() => hydriert.value && ready.value)
 
-// Die Seite ist öffentlich erreichbar. Nach außen steht deshalb nur, dass es die beiden
-// Zugänge gibt – was dahinter liegt, erfährt erst, wer angemeldet ist.
-const studioBeschreibung = computed(() => studioAngemeldet.value
-  ? 'Neuigkeiten auf der Startseite und die Patienteninfos pflegst du hier selbst.'
-  : undefined)
-
-const planerBeschreibung = computed(() => (planerBereit.value && loggedIn.value)
-  ? 'Interne Planung der Schülerinnen- und Wocheneinteilung.'
-  : undefined)
-
 const planerFehler = computed(() => {
   switch (route.query.fehler) {
     case 'nicht-berechtigt':
@@ -88,155 +78,147 @@ const planerAbmelden = async () => {
 </script>
 
 <template>
-  <div class="py-12">
-    <UContainer>
-      <div class="mx-auto max-w-4xl">
-        <div class="mb-10 flex items-center justify-center gap-4">
-          <UIcon
-            name="i-praxis-logo"
-            aria-hidden="true"
-            class="size-12 shrink-0 text-black"
+  <div>
+    <section class="py-8 md:py-11">
+      <UContainer class="grid items-end gap-5 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+        <h1 class="text-3xl font-bold leading-[1.1] text-highlighted lg:text-[2.75rem]">
+          Anmelden
+        </h1>
+        <p class="max-w-xl text-lg">
+          Nur für das Praxisteam. Termine buchen Sie unter <NuxtLink
+            to="/termine"
+            class="underline underline-offset-4 hover:decoration-2"
+          >Termine & Kontakt</NuxtLink>.
+        </p>
+      </UContainer>
+    </section>
+
+    <!-- Die Seite ist öffentlich erreichbar. Nach außen steht nur, dass es die beiden Zugänge
+         gibt. Was dahinter liegt, erfährt erst, wer angemeldet ist. -->
+    <section class="bg-secondary py-12 md:py-14">
+      <UContainer class="grid gap-9 text-base md:grid-cols-2 md:gap-10 lg:gap-16">
+        <!-- Redaktion: Nuxt Studio -->
+        <div class="border-t border-primary pt-4 md:pt-5">
+          <h2 class="mb-4 text-balance text-[1.625rem] font-bold leading-tight text-highlighted md:text-[2rem]">
+            Website-Inhalte bearbeiten
+          </h2>
+
+          <USkeleton
+            v-if="!hydriert"
+            class="h-13 w-64 max-w-full rounded-sm bg-primary/15"
           />
-          <h1 class="text-3xl font-bold text-highlighted md:text-4xl">
-            Anmelden
-          </h1>
-        </div>
 
-        <div class="grid items-start gap-6 md:grid-cols-2">
-          <!-- Redaktion: Nuxt Studio -->
-          <UPageCard
-            title="Website-Inhalte bearbeiten"
-            :description="studioBeschreibung"
-            icon="i-lucide-pencil"
-            variant="subtle"
+          <div
+            v-else-if="studioAngemeldet"
+            class="max-w-[38em] space-y-4"
           >
-            <USkeleton
-              v-if="!hydriert"
-              class="h-9 w-full"
-            />
-
-            <div
-              v-else-if="studioAngemeldet"
-              class="space-y-4"
-            >
-              <p class="flex items-center gap-2 text-sm font-medium text-success">
-                <UIcon
-                  name="i-lucide-check-circle"
-                  class="size-4 shrink-0"
-                />
-                Du bist angemeldet.
-              </p>
-              <p class="text-sm text-muted">
-                Öffne den Editor über den Button unten links auf der Website. Bearbeitet wird in
-                der Seitenleiste – die Änderung erscheint sofort auf der Seite dahinter.
-              </p>
-              <div class="flex flex-wrap gap-2">
-                <UButton
-                  to="/"
-                  icon="i-lucide-newspaper"
-                  color="primary"
-                >
-                  Neuigkeiten
-                </UButton>
-                <UButton
-                  to="/patienteninfos"
-                  icon="i-lucide-book-open"
-                  color="primary"
-                  variant="subtle"
-                >
-                  Patienteninfos
-                </UButton>
-              </div>
+            <p>Neuigkeiten auf der Startseite und die Patienteninfos pflegst du hier selbst.</p>
+            <p class="flex items-center gap-2 font-bold">
+              <UIcon
+                name="i-lucide-check"
+                class="size-5 shrink-0"
+              />
+              Du bist angemeldet.
+            </p>
+            <p>
+              Öffne den Editor über den Button unten links auf der Website. Bearbeitet wird in
+              der Seitenleiste – die Änderung erscheint sofort auf der Seite dahinter.
+            </p>
+            <div class="flex flex-wrap gap-3">
               <UButton
-                variant="link"
-                color="neutral"
-                size="sm"
-                class="px-0"
-                icon="i-lucide-log-out"
-                @click="studioAbmelden"
+                to="/"
+                class="rounded-sm px-6 py-3 text-lg font-bold"
               >
-                Abmelden
+                Neuigkeiten
+              </UButton>
+              <UButton
+                to="/patienteninfos"
+                class="rounded-sm px-6 py-3 text-lg font-bold"
+              >
+                Patienteninfos
               </UButton>
             </div>
-
-            <UButton
-              v-else
-              to="/_studio?redirect=/anmelden"
-              external
-              icon="i-lucide-github"
-              color="primary"
-              block
+            <button
+              type="button"
+              class="underline underline-offset-4 hover:decoration-2"
+              @click="studioAbmelden"
             >
-              Mit GitHub anmelden
-            </UButton>
-          </UPageCard>
+              Abmelden
+            </button>
+          </div>
 
-          <!-- Pflege-Planer -->
-          <UPageCard
-            title="Pflege-Planer"
-            :description="planerBeschreibung"
-            icon="i-lucide-calendar-days"
-            variant="subtle"
+          <UButton
+            v-else
+            to="/_studio?redirect=/anmelden"
+            external
+            icon="i-lucide-github"
+            class="rounded-sm px-6 py-3 text-lg font-bold"
           >
-            <UAlert
-              v-if="planerFehler"
-              color="error"
-              variant="subtle"
-              icon="i-lucide-alert-circle"
-              :description="planerFehler"
-              class="mb-4"
-            />
-
-            <USkeleton
-              v-if="!planerBereit"
-              class="h-9 w-full"
-            />
-
-            <div
-              v-else-if="loggedIn"
-              class="space-y-4"
-            >
-              <p class="flex items-center gap-2 text-sm font-medium text-success">
-                <UIcon
-                  name="i-lucide-check-circle"
-                  class="size-4 shrink-0"
-                />
-                Angemeldet als {{ user?.name }}
-              </p>
-              <div>
-                <UButton
-                  to="/pflege-planer"
-                  icon="i-lucide-arrow-right"
-                  color="primary"
-                >
-                  Zum Pflege-Planer
-                </UButton>
-              </div>
-              <UButton
-                variant="link"
-                color="neutral"
-                size="sm"
-                class="px-0"
-                icon="i-lucide-log-out"
-                @click="planerAbmelden"
-              >
-                Abmelden
-              </UButton>
-            </div>
-
-            <UButton
-              v-else
-              to="/auth/github"
-              external
-              icon="i-lucide-github"
-              color="primary"
-              block
-            >
-              Mit GitHub anmelden
-            </UButton>
-          </UPageCard>
+            Mit GitHub anmelden
+          </UButton>
         </div>
-      </div>
-    </UContainer>
+
+        <!-- Pflege-Planer -->
+        <div class="border-t border-primary pt-4 md:pt-5">
+          <h2 class="mb-4 text-balance text-[1.625rem] font-bold leading-tight text-highlighted md:text-[2rem]">
+            Pflege-Planer
+          </h2>
+
+          <p
+            v-if="planerFehler"
+            role="alert"
+            class="mb-5 flex max-w-[38em] items-start gap-2 bg-white px-4 py-3 font-bold text-red-600"
+          >
+            <UIcon
+              name="i-lucide-alert-circle"
+              class="mt-0.5 size-5 shrink-0"
+            />
+            {{ planerFehler }}
+          </p>
+
+          <USkeleton
+            v-if="!planerBereit"
+            class="h-13 w-64 max-w-full rounded-sm bg-primary/15"
+          />
+
+          <div
+            v-else-if="loggedIn"
+            class="max-w-[38em] space-y-4"
+          >
+            <p>Interne Planung der Schülerinnen- und Wocheneinteilung.</p>
+            <p class="flex items-center gap-2 font-bold">
+              <UIcon
+                name="i-lucide-check"
+                class="size-5 shrink-0"
+              />
+              Angemeldet als {{ user?.name }}
+            </p>
+            <UButton
+              to="/pflege-planer"
+              class="rounded-sm px-6 py-3 text-lg font-bold"
+            >
+              Zum Pflege-Planer
+            </UButton>
+            <button
+              type="button"
+              class="block underline underline-offset-4 hover:decoration-2"
+              @click="planerAbmelden"
+            >
+              Abmelden
+            </button>
+          </div>
+
+          <UButton
+            v-else
+            to="/auth/github"
+            external
+            icon="i-lucide-github"
+            class="rounded-sm px-6 py-3 text-lg font-bold"
+          >
+            Mit GitHub anmelden
+          </UButton>
+        </div>
+      </UContainer>
+    </section>
   </div>
 </template>
