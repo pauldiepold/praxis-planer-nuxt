@@ -52,8 +52,8 @@ damit Nuxt Studio den WYSIWYG-Markdown-Editor bietet (`data` kann das nicht, sie
 als Liste auf der **Startseite** ausgegeben (alte `/aktuelles/**`-URLs → 301 auf `/`).
 Weil nichts unter `/aktuelles/*` prerendert wird, entsteht auch **kein** Sitemap-Eintrag
 je Neuigkeit. Felder: die von `page` mitgelieferten `title`/`description` (im Studio mit
-deutschen Labels) plus `datum`, `farbe` (`grün` normal, `gelb` = wichtig, gelb hinterlegt,
-`rot` = dringend, rot hinterlegt und zusätzlich als Hinweiszeile über dem Hero), `kurztext`
+deutschen Labels) plus `datum`, `farbe` (`grün` normal, `gelb` = wichtig, gelbe Linie,
+`rot` = dringend, rote Linie und zusätzlich als Hinweiszeile über dem Hero), `kurztext`
 (optional, Text dieser Hinweiszeile; leer → `title`), `anzeigenAb`, `anzeigenBis`; der Markdown-Body ist wie üblich Teil der `page`-Collection.
 
 ### Sichtbarkeitsfenster (`anzeigenAb` / `anzeigenBis`)

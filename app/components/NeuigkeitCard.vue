@@ -13,12 +13,12 @@ const props = defineProps<{
   item: NeuigkeitCardItem
 }>()
 
-// Gelb und Rot hinterlegen den ganzen Eintrag, Grün (oder leer) bleibt schlicht. Rote Einträge
-// stehen zusätzlich als Hinweiszeile über dem Hero (siehe pages/index.vue).
-const flaeche = computed(() => {
-  if (props.item.farbe === 'rot') return 'bg-red-100 px-5 py-5 md:px-7 md:py-6'
-  if (props.item.farbe === 'gelb') return 'bg-secondary/25 px-5 py-5 md:px-7 md:py-6'
-  return 'border-t border-primary pt-5'
+// Die Farbe zeigt sich nur in der Linie über dem Eintrag. Rote Einträge stehen zusätzlich als
+// Hinweiszeile über dem Hero (siehe pages/index.vue).
+const linie = computed(() => {
+  if (props.item.farbe === 'rot') return 'border-t-4 border-red-500'
+  if (props.item.farbe === 'gelb') return 'border-t-4 border-secondary'
+  return 'border-t border-primary'
 })
 
 function formatDate(date: string | undefined): string {
@@ -33,7 +33,10 @@ function formatDate(date: string | undefined): string {
 </script>
 
 <template>
-  <article :class="flaeche">
+  <article
+    class="pt-4"
+    :class="linie"
+  >
     <h3 class="text-xl font-bold leading-tight text-highlighted md:text-[1.375rem]">
       {{ item.title }}
     </h3>
