@@ -1,183 +1,99 @@
 <script setup lang="ts">
+import { DOCTOLIB_URL } from '~/utils/doctolib'
+
 const currentYear = new Date().getFullYear()
 </script>
 
 <template>
-  <UFooter class="bg-primary text-primary-50">
-    <div class="container mx-auto px-4 py-6">
-      <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-        <!-- Logo & Praxis Info -->
-        <div class="lg:col-span-1">
-          <NuxtLink
-            to="/"
-            aria-label="Zur Startseite"
-            class="inline-block mb-4"
-          >
-            <UIcon
-              name="i-praxis-logo"
-              class="size-12 text-white"
-            />
-          </NuxtLink>
-          <p class="text-sm text-primary-50/80 mb-2">
+  <footer class="overflow-hidden bg-primary text-sm text-white">
+    <PraxisWellen class="-mt-8 h-44 text-secondary lg:mt-0 lg:aspect-[1440/300] lg:h-auto" />
+    <UContainer class="pb-8 pt-8">
+      <div class="grid gap-7 md:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1.4fr]">
+        <div>
+          <p class="font-bold">
             Praxis für Kinder- und Jugendmedizin
           </p>
-          <p class="text-sm text-primary-50/80">
+          <p>
             Thomas Holstein-Diepold &<br>
             Dr. Katharina Diepold
           </p>
         </div>
 
-        <!-- Kontakt -->
         <div>
-          <h3 class="font-semibold text-lg mb-4">
-            Kontakt
+          <h3 class="font-bold">
+            Adresse
           </h3>
-          <ul class="space-y-3 text-sm text-primary-50/80">
-            <li class="flex items-start gap-2">
-              <UIcon
-                name="i-lucide-map-pin"
-                class="h-4 w-4 mt-0.5 shrink-0"
-              />
-              <span>
-                Albert-Schweitzer-Weg 7<br>
-                37154 Northeim
-              </span>
-            </li>
-            <li class="flex items-center gap-2">
-              <UIcon
-                name="i-lucide-phone"
-                class="h-4 w-4 shrink-0"
-              />
+          <p>
+            Albert-Schweitzer-Weg 7<br>
+            37154 Northeim
+          </p>
+        </div>
+
+        <!-- Reihenfolge ist gewollt: erst online, dann App, zuletzt Telefon -->
+        <div>
+          <h3 class="font-bold">
+            Termine & Kontakt
+          </h3>
+          <ul>
+            <li>
               <a
+                :href="DOCTOLIB_URL"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="underline underline-offset-4 hover:decoration-2"
+              >Termin online buchen</a>
+            </li>
+            <li>
+              <NuxtLink
+                to="/termine#app"
+                class="underline underline-offset-4 hover:decoration-2"
+              >
+                Praxis App
+              </NuxtLink>
+            </li>
+            <li>
+              Telefon <a
                 href="tel:+4955519099307"
-                class="hover:text-primary-50 transition-colors"
-              >
-                05551 90 99 307
-              </a>
+                class="hover:underline"
+              >05551 90 99 307</a>, Mo – Fr: 8:30 – 12:00 Uhr
             </li>
-            <li class="flex items-center gap-2">
-              <UIcon
-                name="i-lucide-printer"
-                class="h-4 w-4 shrink-0"
-              />
-              <span>05551 90 99 308</span>
-            </li>
+            <li>Fax 05551 90 99 308</li>
           </ul>
-        </div>
-
-        <!-- Telefonzeiten & Info -->
-        <div>
-          <h3 class="font-semibold text-lg mb-4">
-            Telefonzeiten
-          </h3>
-          <ul class="space-y-2 text-sm text-primary-50/80">
-            <li class="flex items-center gap-2">
-              <UIcon
-                name="i-lucide-clock"
-                class="h-4 w-4 shrink-0"
-              />
-              <span>Mo – Fr: 8:30 – 12:00 Uhr</span>
-            </li>
-          </ul>
-          <p class="text-xs text-primary-50/60 mt-3">
-            Wir sind eine <span class="font-medium text-primary-50/80">Terminpraxis</span> mit täglicher Akutsprechstunde.
+          <p class="mt-3">
+            Wir sind eine Terminpraxis mit täglicher Akutsprechstunde.
           </p>
-          <p class="text-xs text-primary-50/60 mt-2">
-            Außerhalb der Telefonzeiten nutzen Sie bitte die
-            <NuxtLink
-              to="/termine#app"
-              class="font-medium text-primary-50/80 hover:text-primary-50 transition-colors underline underline-offset-2"
-            >
-              Praxis App</NuxtLink>.
-          </p>
-        </div>
-
-        <!-- Schnelllinks: Termine und Notfälle zuerst (was Nutzer:innen am häufigsten suchen), dann Infoseiten -->
-        <div>
-          <h3 class="font-semibold text-lg mb-4">
-            Schnelllinks
-          </h3>
-          <ul class="space-y-2 text-sm">
-            <li>
-              <NuxtLink
-                to="/termine"
-                class="text-primary-50/80 hover:text-primary-50 transition-colors"
-              >
-                Termine & Kontakt
-              </NuxtLink>
-            </li>
-            <li>
-              <NuxtLink
-                to="/notfaelle"
-                class="text-primary-50/80 hover:text-primary-50 transition-colors"
-              >
-                Notfälle
-              </NuxtLink>
-            </li>
-            <li>
-              <NuxtLink
-                to="/ueber-uns"
-                class="text-primary-50/80 hover:text-primary-50 transition-colors"
-              >
-                Über uns
-              </NuxtLink>
-            </li>
-            <li>
-              <NuxtLink
-                to="/leistungen"
-                class="text-primary-50/80 hover:text-primary-50 transition-colors"
-              >
-                Leistungen
-              </NuxtLink>
-            </li>
-            <li>
-              <NuxtLink
-                to="/patienteninfos"
-                class="text-primary-50/80 hover:text-primary-50 transition-colors"
-              >
-                Patienteninfos
-              </NuxtLink>
-            </li>
-          </ul>
         </div>
       </div>
 
-      <!-- Bottom Bar -->
-      <div class="mt-8 pt-4 border-t border-primary-50/20 text-primary-50/60">
-        <div class="flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-primary-50/60">
-          <p>
-            © Paul Diepold {{ currentYear }}
-            <span
-              class="mx-1"
-              aria-hidden="true"
-            >•</span>
-            <NuxtLink
-              to="/anmelden"
-              class="hover:text-primary-50 transition-colors"
-            >
-              Anmelden
-            </NuxtLink>
-          </p>
-          <p>
+      <div class="mt-9 flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-white/30 pt-4">
+        <p>© Paul Diepold {{ currentYear }}</p>
+        <ul class="flex flex-wrap gap-x-6">
+          <li>
             <NuxtLink
               to="/impressum"
-              class="hover:text-primary-50 transition-colors"
+              class="hover:underline"
             >
               Impressum
             </NuxtLink>
-            <span
-              class="mx-1"
-              aria-hidden="true"
-            >•</span>
+          </li>
+          <li>
             <NuxtLink
               to="/datenschutz"
-              class="hover:text-primary-50 transition-colors"
+              class="hover:underline"
             >
               Datenschutz
             </NuxtLink>
-          </p>
-        </div>
+          </li>
+          <li>
+            <NuxtLink
+              to="/anmelden"
+              class="hover:underline"
+            >
+              Anmelden
+            </NuxtLink>
+          </li>
+        </ul>
       </div>
-    </div>
-  </UFooter>
+    </UContainer>
+  </footer>
 </template>

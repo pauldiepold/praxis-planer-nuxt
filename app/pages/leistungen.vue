@@ -1,10 +1,10 @@
 <script setup lang="ts">
 definePageMeta({
-  title: 'Leistungsspektrum',
+  title: 'Leistungen',
 })
 
 useSeoMeta({
-  title: 'Leistungsspektrum',
+  title: 'Leistungen',
   description: 'Unser Leistungsspektrum: U-Untersuchungen, Impfungen, Akut- und Vorsorgesprechstunde, Allergologie, Neuropädiatrie, Osteopathie.',
 })
 
@@ -12,137 +12,222 @@ useBreadcrumbSchema([
   { name: 'Leistungen', item: '/leistungen' },
 ])
 
-// Einheitliche Farben für alle Karten (runder Look)
-const iconBoxClass = 'bg-primary/10'
-const iconColorClass = 'text-primary'
-const dotClass = 'bg-primary'
+// Reihenfolge der Abschnitte ist gewollt: zuerst, was alle Eltern betrifft (Vorsorge, Impfungen),
+// dann die Leistungen, die an eine Person gebunden sind, dann Untersuchungen und Betreuung.
 
-// Reihenfolge: für Eltern relevante Themen zuerst (Vorsorge, Impfung), dann Schwerpunkte, dann übrige Leistungen
-const categories = [
-  // Zuerst: das Wichtigste für Eltern
+const vorsorgen = [
+  { titel: 'U2 bis U9 und J1', text: 'Wir führen sämtliche Vorsorgeuntersuchungen durch.' },
+  { titel: 'U10, U11 und J2', text: 'Diese Zusatzvorsorgen sind je nach Vertrag Ihrer Krankenkasse möglich.' },
+  { titel: 'Privatversicherte', text: 'Grundsätzlich ist jedes Jahr eine Vorsorgeuntersuchung möglich. Fragen Sie ggf. Ihre Krankenversicherung.' },
+] as const
+
+const impfungen = [
+  { titel: 'Schutzimpfungen', text: 'Wir impfen nach den Empfehlungen der STIKO.' },
+  { titel: 'Reiseimpfungen', text: 'Den Bedarf ermitteln wir individuell.' },
+] as const
+
+const aerztlich = [
   {
-    title: 'Vorsorgeuntersuchungen',
-    icon: 'i-lucide-baby',
-    services: [
-      'Sämtliche Vorsorgeuntersuchungen von U2 bis U9 und J1.',
-      'Je nach Kassenverträgen können wir die Zusatzvorsorgen U10, U11 und J2 durchführen.',
-      'Für Privatversicherte gilt grundsätzlich die Möglichkeit einer jährlichen Vorsorgeuntersuchung. Fragen Sie ggf. Ihre Krankenversicherung.',
+    titel: 'Neuropädiatrie',
+    person: 'Dr. Katharina Diepold',
+    bild: '/team/doctors/diepold.webp',
+    text: 'Betreuung, Diagnostik und Therapie bei neuropädiatrischen Krankheitsbildern. Ein EEG ist bei uns nicht möglich.',
+  },
+  {
+    titel: 'Osteopathie',
+    person: 'Thomas Holstein-Diepold',
+    bild: '/team/doctors/holstein.webp',
+    text: 'Manuelle und osteopathische Behandlung von Säuglingen und Kindern.',
+  },
+] as const
+
+const untersuchungen = [
+  {
+    titel: 'Allergien',
+    punkte: [
+      'Allergietests mit Pricktest, Provokation und Blutdiagnostik',
+      'Desensibilisierung subkutan (Spritze) und sublingual (unter der Zunge), z. B. bei Hausstaub-, Gräser- und Pollenallergie',
+      'Fortführung der Desensibilisierung bei Insektengiftallergie',
     ],
   },
   {
-    title: 'Schutzimpfungen',
-    icon: 'i-lucide-syringe',
-    services: [
-      'Schutzimpfungen nach STIKO-Empfehlungen',
-      'Reiseimpfungen nach individuell ermitteltem Bedarf',
-    ],
-  },
-  // Schwerpunkt: eigenständig, Platz für später mehr Inhalt
-  {
-    title: 'Neuropädiatrie',
-    icon: 'i-lucide-brain',
-    services: [
-      'Betreuung, sowie Diagnostik und Therapie neuropädiatrischer Krankheitsbilder (Fr. Dr. Diepold)',
-      'keine EEG-Untersuchungen möglich',
-    ],
-  },
-  // Weitere Spezialleistungen
-  {
-    title: 'Osteopathie',
-    icon: 'i-lucide-hand-heart',
-    services: [
-      'Manuelle sowie Osteopathische Säuglings- und Kinderbehandlung (Hr. Th. Holstein-Diepold)',
-    ],
-  },
-  {
-    title: 'Ultraschalluntersuchungen',
-    icon: 'i-lucide-activity',
-    services: [
+    titel: 'Ultraschall',
+    punkte: [
       'Säuglingshüften',
       'Schädel bei Säuglingen (durch die offene Fontanelle)',
-      'Nieren und ableitende Harnwege bzw. gesamtes Abdomen (Bauchultraschall)',
+      'Nieren und ableitende Harnwege oder gesamter Bauchraum',
       'Schilddrüse, Muskulatur und Gelenke',
     ],
   },
   {
-    title: 'Allergie & Desensibilisierung',
-    icon: 'i-lucide-flask-conical',
-    services: [
-      'Allergietestungen mit Pricktest, Provokationen und Blutdiagnostik',
-      'Desensibilisierungsbehandlungen subcutan und sublingual (z.B. Hausstaub-, Gräser- und Pollenallergie, Fortführung bei Insektengiftbehandlungen)',
-    ],
-  },
-  {
-    title: 'Labor',
-    icon: 'i-lucide-microscope',
-    services: [
-      'Allgemeine Laboruntersuchungen, z.B. Zöliakie, Anämie, usw.',
+    titel: 'Labor',
+    punkte: [
+      'Allgemeine Laboruntersuchungen, z. B. auf Zöliakie oder Anämie',
       'Urinstreifentest und Urinmikroskopie',
-      'CRP Schnelltests',
-      'Streptokokken A Schnelltest (Scharlach)',
-      'Blutsenkungsgeschwindigkeit und Blutzuckerbestimmungen',
+      'CRP-Schnelltest',
+      'Streptokokken-A-Schnelltest (Scharlach)',
+      'Blutsenkungsgeschwindigkeit und Blutzucker',
     ],
   },
   {
-    title: 'Lungenfunktion & Sauerstoffsättigung',
-    icon: 'i-lucide-wind',
-    services: [
-      'Lungenfunktion (mit Fluss-Volumenkurve, in Einzelfällen Belastungslungenfunktion)',
-      'Bestimmung der Sauerstoffsättigung im Blut',
+    titel: 'Lunge',
+    punkte: [
+      'Lungenfunktion mit Fluss-Volumen-Kurve, in Einzelfällen unter Belastung',
+      'Sauerstoffsättigung im Blut',
     ],
   },
   {
-    title: 'Sonstiges',
-    icon: 'i-lucide-stethoscope',
-    services: [
-      'Hörtest- und Trommelfelltests (Audio- und Tympanometrie)',
-      'Sporteignungsuntersuchungen',
-      'Betreuung chronisch kranker Patienten (z.B. Entwicklungsstörungen, Frühgeborene mit kompliziertem Krankheitsverlauf, Asthma- und Allergiepatienten, Teilnahme am DMP)',
-      'Betreuung der Wochenstation und des Kreißsaals im Helios-Albert-Schweitzer-Krankenhaus Northeim',
-      'Amblyopiescreening: umfassender Sehtest für Kinder ab dem 6. Lebensmonat. Schnelle und zuverlässige Methode, auch bei kleinen und unkooperativen Kindern, um die Notwendigkeit einer weitergehenden Augenarztuntersuchung zu prüfen.',
+    titel: 'Hören und Sehen',
+    punkte: [
+      'Hörtest und Trommelfelltest (Audio- und Tympanometrie)',
+      'Umfassender Sehtest ab dem 6. Lebensmonat (Amblyopiescreening). Er zeigt schnell und zuverlässig, ob eine Augenarztuntersuchung nötig ist, auch bei kleinen und unkooperativen Kindern.',
     ],
   },
-]
+  {
+    titel: 'Chronische Erkrankungen',
+    punkte: [
+      'Betreuung z. B. bei Entwicklungsstörungen, Asthma und Allergien sowie von Frühgeborenen mit kompliziertem Krankheitsverlauf',
+      'Teilnahme am Disease-Management-Programm (DMP)',
+    ],
+  },
+  {
+    titel: 'Sport',
+    punkte: ['Sporteignungsuntersuchungen'],
+  },
+  {
+    titel: 'Geburtsklinik',
+    punkte: ['Betreuung der Wochenstation und des Kreißsaals im Helios Albert-Schweitzer-Krankenhaus Northeim'],
+  },
+] as const
 </script>
 
 <template>
   <div>
-    <section class="bg-primary-50 py-12">
-      <UContainer>
-        <h1 class="mb-2 text-3xl font-bold text-highlighted md:text-4xl">
-          Leistungsspektrum
+    <section class="py-8 md:py-11">
+      <UContainer class="grid items-end gap-5 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+        <h1 class="text-3xl font-bold leading-[1.1] text-highlighted lg:text-[2.75rem]">
+          Leistungen
         </h1>
-        <p class="text-muted">
-          Wir erbringen die allgemein üblichen Leistungen einer Kinder- und Jugendarztpraxis
-          sowie einige Sonderleistungen.
+        <p class="max-w-xl text-lg">
+          Wir bieten die üblichen Leistungen einer Kinder- und Jugendarztpraxis und einige Sonderleistungen.
         </p>
       </UContainer>
     </section>
 
-    <UContainer class="py-10">
-      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        <PraxisLeistungenCard
-          v-for="cat in categories"
-          :key="cat.title"
-          :title="cat.title"
-          :icon="cat.icon"
-          :icon-box-class="iconBoxClass"
-          :icon-color-class="iconColorClass"
-          :dot-class="dotClass"
-          :services="cat.services"
-        />
-      </div>
+    <!-- 1. Vorsorge und Impfungen -->
+    <section class="bg-primary py-12 text-white md:py-14">
+      <UContainer class="grid gap-12 md:grid-cols-2 md:gap-16">
+        <div
+          v-for="gruppe in [
+            { id: 'vorsorge', titel: 'Vorsorge', eintraege: vorsorgen },
+            { id: 'impfungen', titel: 'Impfungen', eintraege: impfungen },
+          ]"
+          :id="gruppe.id"
+          :key="gruppe.id"
+        >
+          <h2 class="mb-7 text-[1.625rem] font-bold leading-tight text-secondary md:text-[2rem]">
+            {{ gruppe.titel }}
+          </h2>
+          <dl>
+            <div
+              v-for="eintrag in gruppe.eintraege"
+              :key="eintrag.titel"
+              class="border-t border-secondary py-4 md:py-5"
+            >
+              <dt class="text-xl font-bold leading-tight md:text-[1.375rem]">
+                {{ eintrag.titel }}
+              </dt>
+              <dd class="mt-1 text-base">
+                {{ eintrag.text }}
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </UContainer>
+    </section>
 
-      <div class="mt-12 text-center">
-        <BaseCard class="inline-block">
-          <p class="mb-2 text-lg font-medium text-highlighted">
-            Noch Wünsche oder Fragen?
-          </p>
-          <p class="text-muted">
-            Sprechen Sie uns gerne an, wenn Sie weitere Fragen zu unserem Leistungsspektrum haben.
-          </p>
-        </BaseCard>
-      </div>
-    </UContainer>
+    <!-- 2. Leistungen, die an eine Person gebunden sind -->
+    <section class="bg-secondary py-12 md:py-14">
+      <UContainer class="grid gap-10 lg:grid-cols-2 lg:gap-16">
+        <div
+          v-for="leistung in aerztlich"
+          :key="leistung.titel"
+          class="grid grid-cols-[6.5rem_1fr] items-start gap-5 sm:grid-cols-[11rem_1fr] sm:gap-8"
+        >
+          <img
+            :src="leistung.bild"
+            :alt="leistung.person"
+            width="334"
+            height="500"
+            loading="lazy"
+            class="aspect-[1/1.2] w-full object-cover"
+          >
+          <div>
+            <h2 class="text-[1.625rem] font-bold leading-tight text-highlighted md:text-[2rem]">
+              {{ leistung.titel }}
+            </h2>
+            <p class="mt-1 text-lg font-bold">
+              {{ leistung.person }}
+            </p>
+            <p class="mt-3 text-base">
+              {{ leistung.text }}
+            </p>
+          </div>
+        </div>
+      </UContainer>
+    </section>
+
+    <!-- 3. Untersuchungen und Betreuung -->
+    <section
+      class="py-12 md:py-14"
+      aria-labelledby="untersuchungen-titel"
+    >
+      <UContainer>
+        <h2
+          id="untersuchungen-titel"
+          class="mb-7 text-[1.625rem] font-bold leading-tight text-highlighted md:text-[2rem]"
+        >
+          Untersuchungen und Betreuung
+        </h2>
+        <dl>
+          <div
+            v-for="gruppe in untersuchungen"
+            :key="gruppe.titel"
+            class="grid gap-x-16 gap-y-2 border-t border-primary py-5 lg:grid-cols-[1fr_2fr]"
+          >
+            <dt class="text-xl font-bold leading-tight md:text-[1.375rem]">
+              {{ gruppe.titel }}
+            </dt>
+            <dd>
+              <ul class="max-w-[40em] space-y-1.5 text-base">
+                <li
+                  v-for="punkt in gruppe.punkte"
+                  :key="punkt"
+                >
+                  {{ punkt }}
+                </li>
+              </ul>
+            </dd>
+          </div>
+        </dl>
+
+        <div class="grid gap-x-16 gap-y-2 border-t border-primary pt-10 lg:grid-cols-[1fr_2fr]">
+          <h2 class="text-[1.625rem] font-bold leading-tight text-highlighted md:text-[2rem]">
+            Noch Fragen?
+          </h2>
+          <div>
+            <p class="mb-5 max-w-xl text-lg">
+              Sprechen Sie uns gerne an, wenn Sie mehr über unsere Leistungen wissen möchten.
+            </p>
+            <UButton
+              to="/termine"
+              class="rounded-sm px-6 py-3 text-lg font-bold"
+            >
+              Termine & Kontakt
+            </UButton>
+          </div>
+        </div>
+      </UContainer>
+    </section>
   </div>
 </template>
