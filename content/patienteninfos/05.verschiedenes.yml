@@ -1,5 +1,4 @@
 titel: Lokale & überregionale Ressourcen
-icon: i-lucide-map-pin
 beschreibung: Hilfreiche Anlaufstellen und Informationen für Familien
 links:
   - name: Kinder- und Jugendkulturzentrum Northeim
@@ -8,7 +7,7 @@ links:
     url: https://www.landkreis-northeim.de/portal/seiten/familienberatungsstelle-kontaktaufnahme-900000082-23900.html
   - name: Frauen & Wirtschaft
     url: https://www.koordinierungsstelle-frauen-wirtschaft-northeim.de/
-  - name: STARTKLAR - Ein Sport- und Bewegungsangebot in Göttingen für Kinder und Jugendlich mit Übergewicht
+  - name: STARTKLAR - Ein Sport- und Bewegungsangebot in Göttingen für Kinder und Jugendliche mit Übergewicht
     url: https://www.uni-goettingen.de/de/323369.html
   - name: Trauergruppe(n) Northeim für Kinder verschiedenen Alters, junge Erwachsene, Eltern krebskranker Kinder
     url: http://www.trau-dich-netz.de/dabei-zu-sein.html
