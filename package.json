@@ -13,6 +13,7 @@
     "typecheck": "nuxi typecheck"
   },
   "dependencies": {
+    "@fontsource/alegreya-sans": "^5.3.1",
     "@iconify-json/lucide": "^1.2.152",
     "@iconify-json/simple-icons": "^1.2.101",
     "@libsql/client": "^0.18.0",
