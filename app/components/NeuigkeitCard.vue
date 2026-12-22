@@ -30,7 +30,7 @@ function formatDate(date: string | undefined): string {
 
 <template>
   <article>
-    <h3 class="text-2xl font-bold leading-tight text-highlighted">
+    <h3 class="text-xl font-bold leading-tight text-highlighted md:text-[1.375rem]">
       <span :class="{ 'box-decoration-clone bg-secondary px-1.5': hervorgehoben }">{{ item.title }}</span>
     </h3>
     <time

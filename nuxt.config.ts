@@ -42,7 +42,6 @@ export default defineNuxtConfig({
     '@fontsource/alegreya-sans/latin-400.css',
     '@fontsource/alegreya-sans/latin-500.css',
     '@fontsource/alegreya-sans/latin-700.css',
-    '@fontsource/alegreya-sans/latin-800.css',
     '~/assets/css/main.css',
   ],
 

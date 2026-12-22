@@ -9,11 +9,6 @@ useSeoMeta({
   description: 'Kinder- und Jugendarztpraxis Holstein-Diepold & Dr. Diepold in Northeim: Vorsorgen, Impfungen, Akutsprechstunde, Neuropädiatrie, Allergologie und Osteopathie.',
 })
 
-const appLinks = {
-  playStoreUrl: 'https://cux.link/playstore',
-  appStoreUrl: 'https://cux.link/appstore',
-} as const
-
 // Sichtbarkeitsfenster wird zur Build-Zeit (Prerender) mit dem aktuellen Datum
 // ausgewertet – ein täglicher Rebuild lässt Einträge am Stichtag auf-/abtauchen.
 const { data: neuigkeiten } = await useAsyncData('aktuelles-latest', async () => {
@@ -61,7 +56,7 @@ const dringend = computed(() => neuigkeiten.value?.filter(n => n.farbe === 'rot'
         />
       </div>
       <UContainer class="grid items-end gap-4 pb-9 pt-3 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:pb-14">
-        <h1 class="text-balance text-4xl font-extrabold leading-[1.04] tracking-[-0.01em] text-highlighted lg:text-6xl">
+        <h1 class="text-balance text-3xl font-bold leading-[1.1] text-highlighted lg:text-[2.75rem]">
           Guten Tag, liebe Eltern, Kinder und Jugendliche!
         </h1>
         <div>
@@ -70,7 +65,7 @@ const dringend = computed(() => neuigkeiten.value?.filter(n => n.farbe === 'rot'
           </p>
           <UButton
             to="/termine"
-            class="rounded-sm px-8 py-4 text-2xl font-bold"
+            class="rounded-sm px-6 py-3 text-lg font-bold"
           >
             Termine & Kontakt
           </UButton>
@@ -84,13 +79,13 @@ const dringend = computed(() => neuigkeiten.value?.filter(n => n.farbe === 'rot'
     <section
       v-if="neuigkeiten?.length"
       id="aktuelles"
-      class="py-12 md:py-18"
+      class="py-12 md:py-14"
       aria-labelledby="aktuelles-titel"
     >
       <UContainer class="grid gap-6 lg:grid-cols-[1fr_2fr] lg:gap-16">
         <h2
           id="aktuelles-titel"
-          class="text-balance text-3xl font-extrabold leading-tight text-highlighted md:text-[2.625rem]"
+          class="text-balance text-[1.625rem] font-bold leading-tight text-highlighted md:text-[2rem]"
         >
           Aktuelle Informationen
         </h2>
@@ -130,7 +125,7 @@ const dringend = computed(() => neuigkeiten.value?.filter(n => n.farbe === 'rot'
       <div class="self-center px-4 py-9 sm:px-6 lg:px-14">
         <h2
           id="aerzte-titel"
-          class="text-balance text-3xl font-extrabold leading-tight text-highlighted md:text-[2.625rem]"
+          class="text-balance text-[1.625rem] font-bold leading-tight text-highlighted md:text-[2rem]"
         >
           Dr. Katharina Diepold und Thomas Holstein-Diepold
         </h2>
@@ -148,14 +143,14 @@ const dringend = computed(() => neuigkeiten.value?.filter(n => n.farbe === 'rot'
 
     <!-- Praxis App: Kurzfassung, ausführlich unter /termine#app -->
     <section
-      class="py-12 md:py-18"
+      class="py-12 md:py-14"
       aria-labelledby="app-titel"
     >
       <UContainer class="grid items-end gap-6 lg:grid-cols-2 lg:gap-16">
         <div>
           <h2
             id="app-titel"
-            class="text-balance text-3xl font-extrabold leading-tight text-highlighted md:text-[2.625rem]"
+            class="text-balance text-[1.625rem] font-bold leading-tight text-highlighted md:text-[2rem]"
           >
             Schreiben Sie uns über die Praxis App
           </h2>
@@ -164,31 +159,7 @@ const dringend = computed(() => neuigkeiten.value?.filter(n => n.farbe === 'rot'
             Dringlichkeit, spätestens nach 2–3 Werktagen.
           </p>
         </div>
-        <div>
-          <p class="mb-3 font-bold">
-            App herunterladen
-          </p>
-          <div class="flex flex-wrap gap-3">
-            <UButton
-              :to="appLinks.appStoreUrl"
-              target="_blank"
-              variant="outline"
-              icon="i-simple-icons-appstore"
-              class="rounded-sm font-bold"
-            >
-              App Store
-            </UButton>
-            <UButton
-              :to="appLinks.playStoreUrl"
-              target="_blank"
-              variant="outline"
-              icon="i-simple-icons-googleplay"
-              class="rounded-sm font-bold"
-            >
-              Google Play
-            </UButton>
-          </div>
-        </div>
+        <PraxisAppStores />
       </UContainer>
     </section>
   </div>

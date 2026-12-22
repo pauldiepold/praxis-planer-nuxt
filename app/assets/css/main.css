@@ -56,12 +56,12 @@ html.praxis-website {
   --font-sans: 'Alegreya Sans', system-ui, sans-serif;
   font-variant-numeric: lining-nums;
 
-  /* Alegreya Sans läuft klein: eine Stufe größer als der Tailwind-Standard. */
-  --text-xs: 0.9375rem;
-  --text-sm: 1.0625rem;
-  --text-base: 1.1875rem;
-  --text-lg: 1.3125rem;
-  --text-xl: 1.4375rem;
+  /* Alegreya Sans läuft klein: etwas größer als der Tailwind-Standard. */
+  --text-xs: 0.875rem;
+  --text-sm: 1rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.3125rem;
 
   --ui-color-primary-50: #f1f3f8;
   --ui-color-primary-100: #dfe4ef;

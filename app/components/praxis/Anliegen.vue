@@ -2,7 +2,7 @@
 /** Einstieg nach Anliegen statt nach Rubriken. Reihenfolge der Kontaktwege: online, App, Telefon. */
 const anliegen = [
   { titel: 'Termin vereinbaren', text: 'Online oder über die Praxis App', to: '/termine' },
-  { titel: 'Mein Kind ist akut krank', text: 'Akutsprechstunde Montag bis Freitag, bitte vorher anmelden', to: '/termine#termine' },
+  { titel: 'Mein Kind ist akut krank', text: 'Akutsprechstunde Montag bis Freitag, bitte vorher anmelden', to: '/termine#akut' },
   { titel: 'Rezept oder Überweisung', text: 'Über den Chat der Praxis App', to: '/termine#app' },
   { titel: 'Außerhalb der Sprechzeiten', text: 'Bereitschaftsdienst 116 117 und Kinderkliniken', to: '/notfaelle' },
   { titel: 'Leistungen', text: 'Von Vorsorgen über Allergietests bis zur Neuropädiatrie', to: '/leistungen' },
@@ -12,13 +12,13 @@ const anliegen = [
 
 <template>
   <section
-    class="bg-primary py-12 text-white md:py-18"
+    class="bg-primary py-12 text-white md:py-14"
     aria-labelledby="anliegen-titel"
   >
     <UContainer>
       <h2
         id="anliegen-titel"
-        class="mb-7 text-3xl font-extrabold leading-tight text-secondary md:text-[2.625rem]"
+        class="mb-7 text-[1.625rem] font-bold leading-tight text-secondary md:text-[2rem]"
       >
         Wobei können wir helfen?
       </h2>
@@ -33,7 +33,7 @@ const anliegen = [
             class="group flex h-full items-start justify-between gap-4 py-4 focus-visible:outline-2 focus-visible:outline-secondary md:py-5"
           >
             <span>
-              <span class="block text-xl font-bold leading-tight underline-offset-4 group-hover:underline md:text-2xl">{{ eintrag.titel }}</span>
+              <span class="block text-xl font-bold leading-tight underline-offset-4 group-hover:underline md:text-[1.375rem]">{{ eintrag.titel }}</span>
               <span class="mt-1 block text-base">{{ eintrag.text }}</span>
             </span>
             <UIcon
