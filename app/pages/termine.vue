@@ -7,7 +7,7 @@ definePageMeta({
 
 useSeoMeta({
   title: 'Termine & Kontakt',
-  description: 'Termine online über Doctolib oder über die Praxis App. Dazu Akutsprechstunde, Telefonzeiten, Adresse, Anfahrt und Parken.',
+  description: 'Termine online über Doctolib oder über die Praxis App. Dazu Akutsprechstunde, Sprechzeiten, Telefonzeiten, Adresse, Anfahrt und Parken.',
 })
 
 useBreadcrumbSchema([
@@ -188,8 +188,7 @@ const emails = [
               Telefonzeiten: Montag bis Freitag, 8:30 – 12:00 Uhr
             </p>
             <p class="mt-2">
-              Außerhalb der Telefonzeiten nutzen Sie bitte die Praxis App. Unsere Sprechzeiten gehen über die
-              Telefonzeiten hinaus.
+              Außerhalb der Telefonzeiten nutzen Sie bitte die Praxis App.
             </p>
             <p class="mt-2">
               Fax 05551 90 99 308
@@ -220,7 +219,46 @@ const emails = [
       </UContainer>
     </section>
 
-    <!-- Anfahrt -->
+    <!-- 4. Sprechzeiten -->
+    <section
+      id="sprechzeiten"
+      class="pb-12 md:pb-14"
+      aria-labelledby="sprechzeiten-titel"
+    >
+      <UContainer>
+        <div class="grid gap-6 border-t border-primary pt-10 md:pt-14 lg:grid-cols-[1fr_2fr] lg:gap-16">
+          <h2
+            id="sprechzeiten-titel"
+            class="text-[1.625rem] font-bold leading-tight text-highlighted md:text-[2rem]"
+          >
+            Sprechzeiten
+          </h2>
+          <div class="max-w-xl text-base">
+            <dl class="border-b border-primary">
+              <div
+                v-for="eintrag in SPRECHZEITEN"
+                :key="eintrag.kurz"
+                class="flex flex-wrap justify-between gap-x-6 border-t border-primary py-3"
+              >
+                <dt>{{ eintrag.tage }}</dt>
+                <dd class="whitespace-nowrap font-bold">
+                  {{ eintrag.zeit }}
+                </dd>
+              </div>
+            </dl>
+            <p class="mt-4">
+              Bitte kommen Sie nur mit Termin oder nach Anmeldung. Außerhalb dieser Zeiten finden Sie Hilfe unter
+              <NuxtLink
+                to="/notfaelle"
+                class="underline underline-offset-4 hover:decoration-2"
+              >Notfälle</NuxtLink>.
+            </p>
+          </div>
+        </div>
+      </UContainer>
+    </section>
+
+    <!-- 5. Anfahrt -->
     <section
       id="anfahrt"
       class="pb-14 md:pb-20"

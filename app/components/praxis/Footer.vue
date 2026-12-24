@@ -33,6 +33,17 @@ const currentYear = new Date().getFullYear()
             Albert-Schweitzer-Weg 7<br>
             37154 Northeim
           </p>
+          <h3 class="mt-5 font-bold">
+            Sprechzeiten
+          </h3>
+          <ul>
+            <li
+              v-for="eintrag in SPRECHZEITEN"
+              :key="eintrag.kurz"
+            >
+              {{ eintrag.kurz }}: {{ eintrag.zeit }}
+            </li>
+          </ul>
         </div>
 
         <!-- Reihenfolge ist gewollt: erst online, dann App, zuletzt Telefon -->

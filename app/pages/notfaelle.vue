@@ -20,6 +20,9 @@ const weitereGiftnotrufe = [
   { stadt: 'Freiburg', nummer: '0761 19240', tel: 'tel:+4976119240' },
 ] as const
 
+const praxiszeiten = SPRECHZEITEN.map(eintrag => `${eintrag.kurz} ${eintrag.zeit}`).join('; ')
+
+// Zeiten des Bereitschaftsdienstes, nicht der Praxis
 const sprechzeiten = [
   { tag: 'Mittwoch', zeit: '16:00 – 21:00 Uhr' },
   { tag: 'Freitag', zeit: '16:00 – 21:00 Uhr' },
@@ -73,7 +76,7 @@ const kliniken = [
           Notfälle
         </h1>
         <p class="max-w-xl text-lg">
-          Hier finden Sie Hilfe außerhalb unserer Sprechzeiten. Während der Sprechzeiten kommen Sie bitte nach Anmeldung
+          Hier finden Sie Hilfe außerhalb unserer Sprechzeiten ({{ praxiszeiten }}). Während der Sprechzeiten kommen Sie bitte nach Anmeldung
           in unsere <NuxtLink
             to="/termine#akut"
             class="underline underline-offset-4 hover:decoration-2"

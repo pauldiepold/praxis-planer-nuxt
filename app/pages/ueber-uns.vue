@@ -12,11 +12,9 @@ useBreadcrumbSchema([
   { name: 'Über uns', item: '/ueber-uns' },
 ])
 
-// `dunkel`: Abschnitt auf Dunkelblau statt auf Gelb
 const aerzte = [
   {
     id: 'diepold',
-    dunkel: true,
     bild: '/team/doctors/diepold.webp',
     name: 'Dr. Katharina Diepold',
     beruf: 'Kinder- und Jugendärztin mit Schwerpunkt Neuropädiatrie',
@@ -38,7 +36,6 @@ const aerzte = [
   },
   {
     id: 'holstein',
-    dunkel: false,
     bild: '/team/doctors/holstein.webp',
     name: 'Thomas Holstein-Diepold',
     beruf: 'Kinder- und Jugendarzt',
@@ -93,80 +90,65 @@ const team: Teammitglied[] = [
       </UContainer>
     </section>
 
-    <!-- 1. Ärztin und Arzt, je ein eigener Abschnitt -->
+    <!-- 1. Ärztin und Arzt, die Werdegänge stehen am Ende der Seite -->
     <section
-      v-for="person in aerzte"
-      :id="person.id"
-      :key="person.id"
-      class="py-12 md:py-14"
-      :class="person.dunkel ? 'bg-primary text-white' : 'bg-secondary'"
-      :aria-labelledby="`${person.id}-titel`"
+      class="bg-primary py-12 text-white md:py-14"
+      aria-label="Ärztin und Arzt"
     >
-      <UContainer class="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
-        <div class="grid grid-cols-[8rem_1fr] items-start gap-5 sm:grid-cols-[13rem_1fr] sm:gap-8 lg:block">
-          <img
-            :src="person.bild"
-            :alt="person.name"
-            width="334"
-            height="500"
-            class="aspect-[1/1.2] w-full max-w-[21rem] object-cover"
+      <UContainer>
+        <div class="grid gap-12 lg:grid-cols-2 lg:gap-16">
+          <div
+            v-for="person in aerzte"
+            :id="person.id"
+            :key="person.id"
+            class="grid grid-cols-[8rem_1fr] content-start items-start gap-x-5 gap-y-6 sm:grid-cols-[13rem_1fr] sm:gap-x-8"
           >
-          <div class="lg:mt-6">
-            <h2
-              :id="`${person.id}-titel`"
-              class="text-[1.625rem] font-bold leading-tight md:text-[2rem]"
-              :class="person.dunkel ? 'text-secondary' : 'text-highlighted'"
+            <img
+              :src="person.bild"
+              :alt="person.name"
+              width="334"
+              height="500"
+              class="aspect-[1/1.2] w-full object-cover sm:row-span-2"
             >
-              {{ person.name }}
-            </h2>
-            <p class="mt-2 text-lg leading-snug">
-              {{ person.beruf }}
-            </p>
-          </div>
-        </div>
-
-        <div>
-          <div class="grid gap-8 sm:grid-cols-2 sm:gap-12">
-            <div
-              v-for="liste in [
-                { titel: 'Zusatzbezeichnungen', punkte: person.zusatzbezeichnungen },
-                { titel: 'Engagement', punkte: person.engagement },
-              ]"
-              :key="liste.titel"
-            >
-              <h3 class="mb-2 text-xl font-bold leading-tight md:text-[1.375rem]">
-                {{ liste.titel }}
-              </h3>
-              <ul class="space-y-1.5 text-base">
-                <li
-                  v-for="punkt in liste.punkte"
-                  :key="punkt"
-                >
-                  {{ punkt }}
-                </li>
-              </ul>
+            <div>
+              <h2 class="text-[1.625rem] font-bold leading-tight text-secondary md:text-[2rem]">
+                {{ person.name }}
+              </h2>
+              <p class="mt-2 text-lg leading-snug">
+                {{ person.beruf }}
+              </p>
+            </div>
+            <div class="col-span-2 space-y-5 text-base sm:col-span-1 sm:col-start-2">
+              <div
+                v-for="liste in [
+                  { titel: 'Zusatzbezeichnungen', punkte: person.zusatzbezeichnungen },
+                  { titel: 'Engagement', punkte: person.engagement },
+                ]"
+                :key="liste.titel"
+              >
+                <h3 class="mb-1.5 text-lg font-bold leading-tight">
+                  {{ liste.titel }}
+                </h3>
+                <ul class="space-y-1.5">
+                  <li
+                    v-for="punkt in liste.punkte"
+                    :key="punkt"
+                  >
+                    {{ punkt }}
+                  </li>
+                </ul>
+              </div>
+              <a
+                :href="`#werdegang-${person.id}`"
+                :aria-label="`Zum Werdegang von ${person.name}`"
+                class="inline-block font-bold underline decoration-2 underline-offset-4"
+              >Zum Werdegang</a>
             </div>
           </div>
-
-          <h3 class="mb-4 mt-10 text-xl font-bold leading-tight md:text-[1.375rem]">
-            Werdegang
-          </h3>
-          <dl class="text-base">
-            <div
-              v-for="station in person.werdegang"
-              :key="station.zeit"
-              class="grid grid-cols-[5.5rem_1fr] gap-x-4 border-t py-3 sm:grid-cols-[8rem_1fr]"
-              :class="person.dunkel ? 'border-secondary' : 'border-primary'"
-            >
-              <dt class="font-bold">
-                {{ station.zeit }}
-              </dt>
-              <dd class="max-w-[40em]">
-                {{ station.text }}
-              </dd>
-            </div>
-          </dl>
         </div>
+        <p class="mt-12 border-t border-secondary pt-5 text-lg">
+          Wir sind seit 2002 verheiratet, haben zwei erwachsene Kinder und leben in Göttingen.
+        </p>
       </UContainer>
     </section>
 
@@ -177,10 +159,6 @@ const team: Teammitglied[] = [
       aria-labelledby="team-titel"
     >
       <UContainer>
-        <p class="mb-12 max-w-[40em] text-lg md:mb-14">
-          Wir, Dr. Katharina Diepold und Thomas Holstein-Diepold, sind seit 2002 verheiratet, haben zwei erwachsene
-          Kinder und leben in Göttingen.
-        </p>
         <h2
           id="team-titel"
           class="mb-7 text-[1.625rem] font-bold leading-tight text-highlighted md:text-[2rem]"
@@ -253,6 +231,45 @@ const team: Teammitglied[] = [
           Termine & Kontakt
         </UButton>
       </div>
+    </section>
+
+    <!-- 4. Werdegänge -->
+    <section
+      id="werdegang"
+      class="py-12 md:py-14"
+      aria-labelledby="werdegang-titel"
+    >
+      <UContainer>
+        <h2
+          id="werdegang-titel"
+          class="mb-7 text-[1.625rem] font-bold leading-tight text-highlighted md:text-[2rem]"
+        >
+          Werdegang
+        </h2>
+        <div class="grid gap-12 lg:grid-cols-2 lg:gap-16">
+          <div
+            v-for="person in aerzte"
+            :id="`werdegang-${person.id}`"
+            :key="person.id"
+          >
+            <h3 class="mb-4 text-xl font-bold leading-tight md:text-[1.375rem]">
+              {{ person.name }}
+            </h3>
+            <dl class="text-base">
+              <div
+                v-for="station in person.werdegang"
+                :key="station.zeit"
+                class="grid grid-cols-[5.5rem_1fr] gap-x-4 border-t border-primary py-3 sm:grid-cols-[8rem_1fr]"
+              >
+                <dt class="font-bold">
+                  {{ station.zeit }}
+                </dt>
+                <dd>{{ station.text }}</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </UContainer>
     </section>
   </div>
 </template>

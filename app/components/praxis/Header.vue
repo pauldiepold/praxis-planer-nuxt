@@ -1,9 +1,7 @@
 <script setup lang="ts">
-import type { NavigationMenuItem } from '@nuxt/ui'
-
 const route = useRoute()
 
-const items = computed<NavigationMenuItem[]>(() => [
+const items = computed(() => [
   {
     label: 'Startseite',
     to: '/',
@@ -35,6 +33,10 @@ const items = computed<NavigationMenuItem[]>(() => [
     active: route.path === '/notfaelle',
   },
 ])
+
+const HERVORGEHOBEN = ['/termine', '/notfaelle']
+const rubriken = computed(() => items.value.filter(item => !HERVORGEHOBEN.includes(item.to)))
+const hervorgehoben = computed(() => items.value.filter(item => HERVORGEHOBEN.includes(item.to)))
 </script>
 
 <template>
@@ -48,7 +50,7 @@ const items = computed<NavigationMenuItem[]>(() => [
         />
         <div class="text-base font-bold leading-tight text-highlighted">
           <p>Praxis für Kinder- und</p>
-          <p>Jugendmedizin</p>
+          <p>Jugendmedizin Northeim</p>
         </div>
       </div>
     </template>
@@ -64,14 +66,38 @@ const items = computed<NavigationMenuItem[]>(() => [
         />
       </div>
     </template>
-    <!-- Mobile: Aufklappbares Menü mit vertikaler Navigation -->
+    <!-- Mobile: Rubriken als Liste, darunter die beiden wichtigsten Ziele als Schaltflächen -->
     <template #body>
-      <UNavigationMenu
-        :items="items"
-        orientation="vertical"
-        :ui="{ list: 'gap-0', item: '', link: 'px-3 py-2.5 rounded-lg' }"
-        class="-mx-2.5"
-      />
+      <nav aria-label="Hauptmenü">
+        <ul class="border-b border-primary">
+          <li
+            v-for="item in rubriken"
+            :key="item.to"
+            class="border-t border-primary first:border-t-0"
+          >
+            <NuxtLink
+              :to="item.to"
+              class="block py-3.5 text-xl text-highlighted"
+              :class="item.active ? 'font-bold underline decoration-secondary decoration-4 underline-offset-8' : 'font-medium'"
+            >
+              {{ item.label }}
+            </NuxtLink>
+          </li>
+        </ul>
+        <div class="mt-7 grid gap-3">
+          <UButton
+            v-for="item in hervorgehoben"
+            :key="item.to"
+            :to="item.to"
+            :color="item.to === '/notfaelle' ? 'secondary' : 'primary'"
+            block
+            class="rounded-sm px-6 py-3.5 text-xl font-bold"
+            :class="{ 'text-highlighted': item.to === '/notfaelle' }"
+          >
+            {{ item.label }}
+          </UButton>
+        </div>
+      </nav>
     </template>
   </UHeader>
 </template>

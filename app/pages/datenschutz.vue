@@ -74,12 +74,6 @@ useSeoMeta({
             Die Datenspeicherung erfolgt nach den Vorgaben der Datenschutzgrundverordnung.
             Ansprechpartner für den Datenschutz ist einer der oben genannten Praxisinhaber selbst, in Person von Herrn Thomas Holstein-Diepold.
           </p>
-          <p>
-            <NuxtLink
-              to="/platzhalter-patienteninformationen-datenschutz"
-              class="underline underline-offset-4 hover:decoration-2"
-            >Patienteninformationen zum Datenschutz (Download)</NuxtLink>
-          </p>
         </div>
       </UContainer>
     </section>

@@ -108,7 +108,7 @@ export default defineNuxtConfig({
     '/uber-uns/leistungsspektrum': { redirect: { to: '/leistungen', statusCode: 301 } },
     '/uber-uns/praxisansichten': { redirect: { to: '/ueber-uns', statusCode: 301 } },
     '/kontakt-und-anfahrt': { redirect: { to: '/termine#anfahrt', statusCode: 301 } },
-    '/sprechzeiten': { redirect: { to: '/termine', statusCode: 301 } },
+    '/sprechzeiten': { redirect: { to: '/termine#sprechzeiten', statusCode: 301 } },
     '/patienteninfos/dgkj-elterninformationen': { redirect: { to: '/patienteninfos', statusCode: 301 } },
     '/patienteninfos/allergie-informationen': { redirect: { to: '/patienteninfos', statusCode: 301 } },
     '/patienteninfos/link-sammlung': { redirect: { to: '/patienteninfos', statusCode: 301 } },

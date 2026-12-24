@@ -9,52 +9,11 @@ useSeoMeta({
   description: 'Kinder- und Jugendarztpraxis Holstein-Diepold & Dr. Diepold in Northeim: Vorsorgen, Impfungen, Akutsprechstunde, Neuropädiatrie, Allergologie und Osteopathie.',
 })
 
-// Sichtbarkeitsfenster wird zur Build-Zeit (Prerender) mit dem aktuellen Datum
-// ausgewertet – ein täglicher Rebuild lässt Einträge am Stichtag auf-/abtauchen.
-const { data: neuigkeiten } = await useAsyncData('aktuelles-latest', async () => {
-  const alle = await queryCollection('aktuelles').order('datum', 'DESC').all()
-  const heute = heuteIso()
-  return alle.filter(n => istSichtbar(n.anzeigenAb, n.anzeigenBis, heute))
-})
-
-// Alle roten Einträge sind dringend (z. B. Schließzeiten) und stehen zusätzlich ganz oben,
-// mit eigenem Kurztext, sonst mit ihrer Überschrift.
-const dringend = computed(() => (neuigkeiten.value ?? [])
-  .map((eintrag, index) => ({
-    farbe: eintrag.farbe,
-    text: eintrag.kurztext?.trim() || eintrag.title.trim(),
-    anker: ankerId(index),
-  }))
-  .filter(eintrag => eintrag.farbe === 'rot'))
-
-function ankerId(index: number) {
-  return `meldung-${index + 1}`
-}
+const { data: neuigkeiten } = await useAktuelles()
 </script>
 
 <template>
   <div>
-    <!-- Dringende Hinweise, z. B. Schließzeiten -->
-    <div
-      v-if="dringend.length"
-      class="bg-secondary py-2.5 text-highlighted"
-    >
-      <UContainer class="space-y-1">
-        <p
-          v-for="eintrag in dringend"
-          :key="eintrag.anker"
-        >
-          <strong>{{ eintrag.text }}</strong>
-          {{ ' ' }}
-          <a
-            :href="`#${eintrag.anker}`"
-            :aria-label="`Mehr dazu: ${eintrag.text}`"
-            class="whitespace-nowrap underline underline-offset-4 hover:decoration-2"
-          >Mehr dazu</a>
-        </p>
-      </UContainer>
-    </div>
-
     <!-- Hero: Empfangsfoto, unten durch die Wellenlinien der Glastür begrenzt -->
     <section>
       <div class="relative h-[clamp(18.75rem,32.6vw,44rem)] overflow-hidden">
@@ -77,8 +36,12 @@ function ankerId(index: number) {
           Guten Tag, liebe Eltern, Kinder und Jugendliche!
         </h1>
         <div>
+          <!-- Name, Ort und Leistungen stehen bewusst hier: Google übernimmt diesen Text als
+               Beschreibung der Startseite, sonst zeigt es dort die erste Meldung (siehe PR 21) -->
           <p class="mb-5 max-w-xl text-lg">
-            Wir begleiten Ihre Kinder beim Heranwachsen, von der ersten Vorsorge bis ins Jugendalter.
+            In der Kinder- und Jugendarztpraxis Holstein-Diepold & Dr. Diepold in Northeim begleiten wir Ihre Kinder
+            beim Heranwachsen: von Vorsorgen und Impfungen über die Akutsprechstunde bis zu Neuropädiatrie, Allergologie
+            und Osteopathie.
           </p>
           <UButton
             to="/termine"
@@ -109,7 +72,7 @@ function ankerId(index: number) {
         <div class="space-y-10">
           <NeuigkeitCard
             v-for="(item, index) in neuigkeiten"
-            :id="ankerId(index)"
+            :id="meldungAnker(index)"
             :key="item.id"
             :item="item"
           />

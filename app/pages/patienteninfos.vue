@@ -76,27 +76,17 @@ const dgkjThemen = [
       aria-labelledby="dgkj-titel"
     >
       <UContainer>
-        <div class="mb-9 flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
-          <div>
-            <h2
-              id="dgkj-titel"
-              class="text-[1.625rem] font-bold leading-tight text-secondary md:text-[2rem]"
-            >
-              Häufige Elternfragen
-            </h2>
-            <p class="mt-3 max-w-2xl text-lg">
-              Die Deutsche Gesellschaft für Kinder- und Jugendmedizin (DGKJ) informiert Eltern unabhängig und
-              wissenschaftlich fundiert, unter anderem zu diesen Themen.
-            </p>
-          </div>
-          <UButton
-            :to="DGKJ_URL"
-            target="_blank"
-            color="secondary"
-            class="rounded-sm px-6 py-3 text-lg font-bold text-highlighted"
+        <div class="mb-9">
+          <h2
+            id="dgkj-titel"
+            class="text-[1.625rem] font-bold leading-tight text-secondary md:text-[2rem]"
           >
-            Zu den Elterninfos
-          </UButton>
+            Häufige Elternfragen
+          </h2>
+          <p class="mt-3 max-w-2xl text-lg">
+            Die Deutsche Gesellschaft für Kinder- und Jugendmedizin (DGKJ) informiert Eltern unabhängig und
+            wissenschaftlich fundiert, unter anderem zu diesen Themen:
+          </p>
         </div>
         <div class="grid gap-9 md:grid-cols-3 md:gap-10 lg:gap-16">
           <div
@@ -107,7 +97,7 @@ const dgkjThemen = [
             <h3 class="mb-3 text-xl font-bold leading-tight md:text-[1.375rem]">
               {{ gruppe.titel }}
             </h3>
-            <ul class="space-y-1.5 text-base">
+            <ul class="list-disc space-y-1.5 pl-5 marker:text-secondary text-base">
               <li
                 v-for="thema in gruppe.themen"
                 :key="thema"
@@ -117,6 +107,15 @@ const dgkjThemen = [
             </ul>
           </div>
         </div>
+        <UButton
+          :to="DGKJ_URL"
+          target="_blank"
+          color="secondary"
+          trailing-icon="i-lucide-arrow-up-right"
+          class="mt-9 rounded-sm px-6 py-3 text-lg font-bold text-highlighted"
+        >
+          Elterninfos bei der DGKJ lesen
+        </UButton>
       </UContainer>
     </section>
 

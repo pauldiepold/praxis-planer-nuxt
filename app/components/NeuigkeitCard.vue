@@ -14,7 +14,7 @@ const props = defineProps<{
 }>()
 
 // Die Farbe zeigt sich nur in der Linie über dem Eintrag. Rote Einträge stehen zusätzlich als
-// Hinweiszeile über dem Hero (siehe pages/index.vue).
+// Hinweiszeile unter dem Header (siehe praxis/Hinweis.vue).
 const linie = computed(() => {
   if (props.item.farbe === 'rot') return 'border-t-4 border-red-500'
   if (props.item.farbe === 'gelb') return 'border-t-4 border-secondary'
