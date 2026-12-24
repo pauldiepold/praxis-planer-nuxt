@@ -35,7 +35,9 @@ export default defineContentConfig({
           }),
         ]).default(true).editor({ hidden: true }),
         datum: z.date().editor({ label: 'Datum' }),
-        farbe: z.enum(['grün', 'gelb', 'rot']).optional().editor({ label: 'Akzentfarbe' }),
+        farbe: z.enum(['grün', 'gelb', 'rot']).optional().editor({ label: 'Farbe (Grün = normal, Gelb = wichtig, Rot = dringend, steht auch ganz oben)' }),
+        // Nur bei `rot` wirksam; leer → oben steht die Überschrift.
+        kurztext: z.string().optional().editor({ label: 'Kurztext für ganz oben (nur bei Rot, sonst leer lassen)' }),
         anzeigenAb: z.date().optional().editor({ label: 'Anzeigen ab' }),
         anzeigenBis: z.date().optional().editor({ label: 'Anzeigen bis' }),
       }),
@@ -49,7 +51,6 @@ export default defineContentConfig({
       source: 'patienteninfos/*.yml',
       schema: z.object({
         titel: z.string().editor({ label: 'Titel' }),
-        icon: z.string().editor({ label: 'Icon', input: 'icon' }),
         beschreibung: z.string().editor({ label: 'Beschreibung' }),
         links: z.array(z.object({
           name: z.string().editor({ label: 'Name' }),

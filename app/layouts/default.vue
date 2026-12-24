@@ -18,13 +18,12 @@ const jsonLd = {
     'addressLocality': 'Northeim',
     'addressCountry': 'DE',
   },
-  'openingHoursSpecification': [
-    { '@type': 'OpeningHoursSpecification', 'dayOfWeek': ['Monday', 'Tuesday', 'Thursday'], 'opens': '08:00', 'closes': '18:00' },
-    { '@type': 'OpeningHoursSpecification', 'dayOfWeek': ['Wednesday', 'Friday'], 'opens': '08:00', 'closes': '13:00' },
-  ],
+  'openingHoursSpecification': SPRECHZEITEN.map(({ schema }) => ({ '@type': 'OpeningHoursSpecification', ...schema })),
 }
 
 useHead({
+  // Aktiviert Farben und Schrift der öffentlichen Website (siehe main.css).
+  htmlAttrs: { class: 'praxis-website' },
   script: [
     {
       type: 'application/ld+json',
@@ -37,6 +36,7 @@ useHead({
 <template>
   <div>
     <PraxisHeader />
+    <PraxisHinweis />
     <PraxisDoctolibBanner />
     <UMain>
       <slot />

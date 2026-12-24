@@ -37,7 +37,13 @@ export default defineNuxtConfig({
     },
   },
 
-  css: ['~/assets/css/main.css'],
+  css: [
+    // Hausschrift der öffentlichen Website, selbst gehostet (kein Abruf bei Google).
+    '@fontsource/alegreya-sans/latin-400.css',
+    '@fontsource/alegreya-sans/latin-500.css',
+    '@fontsource/alegreya-sans/latin-700.css',
+    '~/assets/css/main.css',
+  ],
 
   site: {
     url: 'https://praxis-hd.de',
@@ -102,7 +108,7 @@ export default defineNuxtConfig({
     '/uber-uns/leistungsspektrum': { redirect: { to: '/leistungen', statusCode: 301 } },
     '/uber-uns/praxisansichten': { redirect: { to: '/ueber-uns', statusCode: 301 } },
     '/kontakt-und-anfahrt': { redirect: { to: '/termine#anfahrt', statusCode: 301 } },
-    '/sprechzeiten': { redirect: { to: '/termine', statusCode: 301 } },
+    '/sprechzeiten': { redirect: { to: '/termine#sprechzeiten', statusCode: 301 } },
     '/patienteninfos/dgkj-elterninformationen': { redirect: { to: '/patienteninfos', statusCode: 301 } },
     '/patienteninfos/allergie-informationen': { redirect: { to: '/patienteninfos', statusCode: 301 } },
     '/patienteninfos/link-sammlung': { redirect: { to: '/patienteninfos', statusCode: 301 } },
@@ -164,6 +170,11 @@ export default defineNuxtConfig({
     config: {
       stylistic: true,
     },
+  },
+
+  // Alegreya Sans kommt aus @fontsource (siehe `css`), nicht über @nuxt/fonts.
+  fonts: {
+    families: [{ name: 'Alegreya Sans', provider: 'none' }],
   },
 
   icon: {
