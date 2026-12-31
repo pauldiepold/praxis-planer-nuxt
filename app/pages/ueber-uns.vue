@@ -22,7 +22,7 @@ const aerzte = [
     engagement: [
       'Ärztliche Betreuung des Kinderhospizes „Sternenlichter“ in Göttingen',
       'Mitglied der IPPNW seit 1992',
-      'Geigerin und im Vorstand im Orchester der deutschen Kinderärzte',
+      'Konzertmeisterin und im Vorstand im Orchester der deutschen Kinderärzte',
     ],
     werdegang: [
       { zeit: '1968', text: 'Geboren in Göttingen' },
